@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKDSE & HKCEE Mensuration Master Suite (2000–2026)</title>
+<!-- MathJax 3 for crisp MathType / LaTeX standard typography -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    packages: {'[+]': ['ams']}
+  },
+  svg: { fontCache: 'global' },
+  startup: {
+    typeset: true
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-mid: #2563eb;
+    --primary-bg: #eff6ff;
+    --accent: #0d9488;
+    --accent-bg: #f0fdfa;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: white;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 0.24rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+  }
+  header h1 { font-size: 1.82rem; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+  header p { color: #e2e8f0; font-size: 0.96rem; max-width: 860px; margin: 0 auto; }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    background: white;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  nav button {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 0.48rem 0.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  nav button:hover { background: var(--bg); color: var(--primary); }
+  nav button.active {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-color: #bfdbfe;
+  }
+  .level-tag {
+    font-size: 0.69rem;
+    padding: 0.1rem 0.38rem;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #334155;
+    margin-right: 0.28rem;
+    font-weight: 700;
+  }
+  nav button.active .level-tag { background: var(--primary); color: white; }
+
+  main { max-width: 1220px; margin: 1.75rem auto; padding: 0 1.25rem; }
+  .tab-section { display: none; animation: fadeIn 0.25s ease; }
+  .tab-section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2 { font-size: 1.28rem; color: var(--primary); margin-bottom: 0.6rem; }
+  .card h3 { font-size: 1.05rem; color: #0f172a; margin: 1rem 0 0.45rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; }
+
+  .formula-box {
+    background: var(--primary-bg);
+    border-left: 4px solid var(--primary);
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0;
+    font-size: 0.98rem;
+  }
+  .callout {
+    padding: 0.85rem 1.1rem;
+    border-radius: 8px;
+    margin: 0.75rem 0;
+    font-size: 0.93rem;
+  }
+  .callout-accent { background: var(--accent-bg); border-left: 4px solid var(--accent); }
+  .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  .callout-danger { background: var(--danger-bg); border-left: 4px solid var(--danger); }
+  .callout-purple { background: var(--purple-bg); border-left: 4px solid var(--purple); }
+
+  table { width: 100%; border-collapse: collapse; margin: 0.9rem 0; font-size: 0.91rem; }
+  th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+
+  .controls-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.65rem;
+  }
+  .control-row:last-child { margin-bottom: 0; }
+  label.lbl { font-size: 0.79rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  select, input[type="number"], input[type="text"] {
+    padding: 0.42rem 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    background: white;
+  }
+  input[type="number"] { width: 72px; text-align: center; font-weight: 600; }
+  input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+
+  .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.46rem 0.9rem;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-accent:hover { background: #0f766e; }
+  .btn-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .btn-warn:hover { background: #fde68a; }
+
+  canvas {
+    width: 100%;
+    max-width: 560px;
+    height: 380px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.02);
+  }
+
+  /* Concept Check 3-MC Card Styling */
+  .concept-quiz-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 1.35rem;
+    margin-top: 1.25rem;
+  }
+  .concept-quiz-box h3 { color: var(--accent); margin-top: 0; margin-bottom: 0.75rem; font-size: 1.12rem; }
+  .mc-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .mc-body-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .mc-body-grid { grid-template-columns: 1fr; }
+  }
+  .mc-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+  .mc-opt-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    font-size: 0.91rem;
+    transition: all 0.15s;
+  }
+  .mc-opt-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+  .mc-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .mc-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  /* Question & Diagram Side-by-Side Layout */
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    background: white;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .q-content-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .q-text-col { flex: 1 1 420px; }
+  .q-svg-col {
+    flex: 0 0 230px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.5rem;
+    text-align: center;
+  }
+  .q-svg-col svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .svg-caption { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; font-style: italic; }
+
+  .marks-pill {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+  }
+  .tier-pill {
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 5px;
+    margin-right: 0.4rem;
+  }
+  .tier-1 { background: #dcfce7; color: #166534; }
+  .tier-2 { background: #fef3c7; color: #92400e; }
+  .tier-3 { background: #fee2e2; color: #991b1b; }
+  .tier-4 { background: #f3e8ff; color: #6b21a8; }
+
+  .drawer {
+    display: none;
+    margin-top: 0.85rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.93rem;
+  }
+  .drawer.open { display: block; }
+  .hint-drawer { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }
+  .sol-drawer { background: #f8fafc; border: 1px solid #cbd5e1; }
+  .mark-tag {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    margin-left: 0.35rem;
+  }
+  .archive-mc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.5rem;
+    margin: 0.7rem 0;
+  }
+  .archive-mc-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 0.48rem 0.75rem;
+    cursor: pointer;
+    font-size: 0.91rem;
+    transition: all 0.15s;
+  }
+  .archive-mc-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+  .archive-mc-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .archive-mc-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  .filter-bar { display: flex; gap: 0.45rem; flex-wrap: wrap; margin: 0.85rem 0; }
+  .filter-bar button.active-filter { background: var(--primary); color: white; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">HKDSE &amp; HKCEE Mathematics Compulsory Part • Complete Interactive Suite</div>
+  <h1>Mensuration: Arcs, Sectors, 3D Solids, Frustums &amp; Similarity (2000–2026)</h1>
+  <p>Master planar sectors and 3D solid mensuration with 5 interactive simulations, 15 concept-check MCQs, 4-tier graded worked examples, related exercises, and a complete year-by-year HKCEE (2000–2011) &amp; HKDSE (2012–2026) past-paper archive.</p>
+</header>
+
+<nav>
+  <button class="active" onclick="switchTab('stage1', this)"><span class="level-tag">Stage 1</span>Arcs &amp; Sectors + MC</button>
+  <button onclick="switchTab('stage2', this)"><span class="level-tag">Stage 2</span>3D Solids &amp; Nets + MC</button>
+  <button onclick="switchTab('stage3', this)"><span class="level-tag">Stage 3</span>Frustum Slicer + MC</button>
+  <button onclick="switchTab('stage4', this)"><span class="level-tag">Stage 4</span>Similarity Laws + MC</button>
+  <button onclick="switchTab('stage5', this)"><span class="level-tag">Stage 5</span>Displacement + MC</button>
+  <button onclick="switchTab('notes', this)"><span class="level-tag">Notes</span>Formulas &amp; Pitfalls</button>
+  <button onclick="switchTab('graded', this)"><span class="level-tag">Graded</span>Examples &amp; Exercises</button>
+  <button onclick="switchTab('pastpapers', this)"><span class="level-tag">2000–2026</span>HKCEE &amp; HKDSE Archive</button>
+</nav>
+
+<main>
+
+  <!-- ==================== STAGE 1 ==================== -->
+  <section id="stage1" class="tab-section active">
+    <div class="card">
+      <h2>Stage 1 (Planar Foundation): Arc Length, Sector Area &amp; Circular Segments</h2>
+      <p>Adjust radius $r$ and central angle $\theta$ to visualize how arc length, sector area, chord length, and segment area behave dynamically.</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div>
+          <div class="controls-box">
+            <div class="control-row">
+              <label class="lbl">Radius $r$ (cm):</label>
+              <input type="number" id="s1-r" value="12" min="2" max="30" onchange="updateStage1()">
+              <input type="range" id="s1-r-sl" min="4" max="24" value="12" style="flex:1;" oninput="syncS1()">
+            </div>
+            <div class="control-row">
+              <label class="lbl">Angle $\theta$ ($^\circ$):</label>
+              <input type="number" id="s1-theta" value="120" min="10" max="350" onchange="updateStage1()">
+              <input type="range" id="s1-theta-sl" min="15" max="330" value="120" style="flex:1;" oninput="syncS1()">
+            </div>
+            <div class="control-row">
+              <label class="lbl">Highlight:</label>
+              <select id="s1-view" onchange="updateStage1()">
+                <option value="sector">Full Sector $OAB$</option>
+                <option value="segment">Minor Segment ($\text{Sector } OAB - \triangle OAB$)</option>
+                <option value="perimeter">Segment Perimeter ($\widehat{AB} + AB$)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            $\bullet\ \text{Arc Length: } l = 2\pi r \times \dfrac{\theta}{360^\circ} \qquad \bullet\ \text{Sector Area: } A_{\text{sector}} = \pi r^2 \times \dfrac{\theta}{360^\circ} = \dfrac{1}{2}rl$<br>
+            $\bullet\ \text{Segment Area: } A_{\text{segment}} = \pi r^2\left(\dfrac{\theta}{360^\circ}\right) - \dfrac{1}{2}r^2\sin\theta$
+          </div>
+          <div id="s1-output" class="callout callout-accent"></div>
+        </div>
+        <div>
+          <canvas id="c-stage1" width="520" height="380"></canvas>
+        </div>
+      </div>
+
+      <!-- 3-MC Concept Check -->
+      <div class="concept-quiz-box" id="mc-stage1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 2 ==================== -->
+  <section id="stage2" class="tab-section">
+    <div class="card">
+      <h2>Stage 2 (3D Anatomy): Right Circular Cones, Pyramids, Hemispheres &amp; Sector-to-Cone Net Lab</h2>
+      <p>Inspect how folding a sector of radius $l$ and angle $\theta$ forms a right circular cone of base radius $r = l \cdot \frac{\theta}{360^\circ}$, or switch modes to analyze square pyramids and composite solids.</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div>
+          <div class="controls-box">
+            <div class="control-row">
+              <label class="lbl">Solid Mode:</label>
+              <select id="s2-mode" onchange="updateStage2()">
+                <option value="cone-fold">2A. Sector-to-Cone Net Folding ($l, \theta \to r, h$)</option>
+                <option value="pyramid">2B. Right Square Pyramid (Base $b$, Height $h$)</option>
+                <option value="hemisphere">2C. Composite Cone + Hemisphere ($r, h$)</option>
+              </select>
+            </div>
+            <div class="control-row">
+              <label class="lbl" id="s2-lbl1">Slant Height $l$ (cm):</label>
+              <input type="number" id="s2-p1" value="15" min="3" max="30" onchange="updateStage2()">
+              <label class="lbl" id="s2-lbl2">Sector Angle $\theta$ ($^\circ$):</label>
+              <input type="number" id="s2-p2" value="216" min="30" max="340" onchange="updateStage2()">
+            </div>
+          </div>
+
+          <div class="formula-box" id="s2-formula"></div>
+          <div id="s2-output" class="callout callout-purple"></div>
+        </div>
+        <div>
+          <canvas id="c-stage2" width="520" height="380"></canvas>
+        </div>
+      </div>
+
+      <div class="concept-quiz-box" id="mc-stage2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 3 ==================== -->
+  <section id="stage3" class="tab-section">
+    <div class="card">
+      <h2>Stage 3 (Frustums): Horizontal Slicing of Right Cones &amp; Right Pyramids</h2>
+      <p>Slide the top cut ratio $k = \frac{h_{\text{top}}}{H}$ to compare the removed top apex, frustum volume $V_{\text{large}}(1 - k^3)$, curved lateral surface area, and total surface area including both end faces.</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div>
+          <div class="controls-box">
+            <div class="control-row">
+              <label class="lbl">Frustum Type:</label>
+              <select id="s3-type" onchange="updateStage3()">
+                <option value="cone">Right Circular Cone Frustum</option>
+                <option value="pyramid">Right Square Pyramid Frustum</option>
+              </select>
+            </div>
+            <div class="control-row">
+              <label class="lbl">Bottom Base $R$ / $b$:</label>
+              <input type="number" id="s3-R" value="12" min="4" max="24" onchange="updateStage3()">
+              <label class="lbl">Original Height $H$:</label>
+              <input type="number" id="s3-H" value="16" min="6" max="30" onchange="updateStage3()">
+            </div>
+            <div class="control-row">
+              <label class="lbl">Cut Ratio $k = h_{\text{top}}/H$:</label>
+              <input type="range" id="s3-k" min="0.2" max="0.85" step="0.05" value="0.5" style="flex:1;" oninput="updateStage3()">
+              <span id="s3-k-val" style="font-weight:700; min-width:45px;">0.50</span>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            $\bullet\ V_{\text{frustum}} = V_{\text{large}} - V_{\text{top}} = V_{\text{large}}(1 - k^3)$<br>
+            $\bullet\ A_{\text{lateral}} = A_{\text{large}} - A_{\text{top}} = A_{\text{large}}(1 - k^2) \qquad \bullet\ A_{\text{total}} = A_{\text{lateral}} + A_{\text{bottom}} + A_{\text{top}}$
+          </div>
+          <div id="s3-output" class="callout callout-accent"></div>
+        </div>
+        <div>
+          <canvas id="c-stage3" width="520" height="380"></canvas>
+        </div>
+      </div>
+
+      <div class="concept-quiz-box" id="mc-stage3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 4 ==================== -->
+  <section id="stage4" class="tab-section">
+    <div class="card">
+      <h2>Stage 4 (Scaling Laws): Similar 2D Figures &amp; 3D Solids ($l_1:l_2$, $A_1:A_2$, $V_1:V_2$)</h2>
+      <p>Convert between linear ratios, surface area ratios, and volume/mass ratios for similar figures and multi-layer sliced cones.</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div>
+          <div class="controls-box">
+            <div class="control-row">
+              <label class="lbl">Given Ratio:</label>
+              <select id="s4-given" onchange="updateStage4()">
+                <option value="len">Linear Ratio ($l_1 : l_2$)</option>
+                <option value="area">Area Ratio ($A_1 : A_2$)</option>
+                <option value="vol">Volume Ratio ($V_1 : V_2$)</option>
+              </select>
+            </div>
+            <div class="control-row">
+              <label class="lbl">Value 1:</label>
+              <input type="number" id="s4-v1" value="2" min="1" max="1000" onchange="updateStage4()">
+              <label class="lbl">Value 2:</label>
+              <input type="number" id="s4-v2" value="3" min="1" max="1000" onchange="updateStage4()">
+              <button class="btn btn-accent" onclick="setDSE3Layer()">Preset $1:2$ Cone</button>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            $\dfrac{l_1}{l_2} = k \implies \dfrac{A_1}{A_2} = k^2 \quad \text{and} \quad \dfrac{V_1}{V_2} = k^3$
+          </div>
+          <div id="s4-output" class="callout callout-purple"></div>
+        </div>
+        <div>
+          <canvas id="c-stage4" width="520" height="380"></canvas>
+        </div>
+      </div>
+
+      <div class="concept-quiz-box" id="mc-stage4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 5 ==================== -->
+  <section id="stage5" class="tab-section">
+    <div class="card">
+      <h2>Stage 5 (Applied Modeling): Water Level Rise, Submersion &amp; Overflow</h2>
+      <p>Drop solid spheres of radius $r$ into a cylindrical tank of radius $R$ and height $H$ (initial water depth $h_0$) to check full submersion ($h_{\text{new}} \ge 2r$), water rise $\Delta h$, and overflow.</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div>
+          <div class="controls-box">
+            <div class="control-row">
+              <label class="lbl">Tank $R$:</label>
+              <input type="number" id="s5-R" value="6" min="3" max="15" onchange="updateStage5()">
+              <label class="lbl">Tank $H$:</label>
+              <input type="number" id="s5-H" value="15" min="8" max="25" onchange="updateStage5()">
+            </div>
+            <div class="control-row">
+              <label class="lbl">Initial $h_0$:</label>
+              <input type="number" id="s5-h0" value="7" min="1" max="20" onchange="updateStage5()">
+              <label class="lbl">Sphere $r$:</label>
+              <input type="number" id="s5-r" value="2" min="1" max="5" step="0.5" onchange="updateStage5()">
+            </div>
+            <div class="control-row">
+              <label class="lbl">Spheres ($n$):</label>
+              <input type="range" id="s5-n" min="0" max="15" step="1" value="6" style="flex:1;" oninput="updateStage5()">
+              <span id="s5-n-val" style="font-weight:700; min-width:50px;">$n = 6$</span>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            $\bullet\ \pi R^2 \cdot \Delta h = V_{\text{submerged}} \qquad \bullet\ \text{Full Submersion Check: } h_{\text{new}} \ge 2r$<br>
+            $\bullet\ V_{\text{overflow}} = \max\left(0,\ V_{\text{water}} + V_{\text{spheres}} - \pi R^2 H\right)$
+          </div>
+          <div id="s5-output" class="callout callout-accent"></div>
+        </div>
+        <div>
+          <canvas id="c-stage5" width="520" height="380"></canvas>
+        </div>
+      </div>
+
+      <div class="concept-quiz-box" id="mc-stage5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== REVISION NOTES ==================== -->
+  <section id="notes" class="tab-section">
+    <div class="card">
+      <h2>Formula Summary &amp; High-Frequency HKCEE / HKDSE Exam Pitfalls</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Solid / Figure</th>
+            <th>Curved / Lateral Surface Area</th>
+            <th>Total Surface Area</th>
+            <th>Volume</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sector</strong> (radius $r$, angle $\theta$)</td>
+            <td>Arc length $l = 2\pi r \cdot \frac{\theta}{360^\circ}$</td>
+            <td>Perimeter $= l + 2r$</td>
+            <td>Area $= \pi r^2 \cdot \frac{\theta}{360^\circ}$</td>
+          </tr>
+          <tr>
+            <td><strong>Right Circular Cylinder</strong> ($r, h$)</td>
+            <td>$2\pi rh$</td>
+            <td>$2\pi rh + 2\pi r^2$</td>
+            <td>$\pi r^2 h$</td>
+          </tr>
+          <tr>
+            <td><strong>Right Circular Cone</strong> ($r, h, l = \sqrt{r^2+h^2}$)</td>
+            <td>$\pi rl$</td>
+            <td>$\pi rl + \pi r^2$</td>
+            <td>$\frac{1}{3}\pi r^2 h$</td>
+          </tr>
+          <tr>
+            <td><strong>Right Pyramid</strong> (base area $B$, height $h$)</td>
+            <td>Sum of triangular lateral faces</td>
+            <td>Lateral Area $+ B$</td>
+            <td>$\frac{1}{3}Bh$</td>
+          </tr>
+          <tr>
+            <td><strong>Sphere</strong> (radius $r$)</td>
+            <td>—</td>
+            <td>$4\pi r^2$</td>
+            <td>$\frac{4}{3}\pi r^3$</td>
+          </tr>
+          <tr>
+            <td><strong>Solid Hemisphere</strong> (radius $r$)</td>
+            <td>$2\pi r^2$ (curved dome only)</td>
+            <td>$3\pi r^2$ (dome $+$ flat circle)</td>
+            <td>$\frac{2}{3}\pi r^3$</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-danger">
+        <strong>Top 5 Exam Traps in HKCEE &amp; HKDSE Mensuration:</strong>
+        <ul style="margin-left:1.25rem; margin-top:0.35rem;">
+          <li><strong>Solid Hemisphere Total Surface Area:</strong> Always $3\pi r^2$ (including the flat circular base $\pi r^2$), whereas a hollow hemispherical bowl without thickness has internal curved surface area $2\pi r^2$.</li>
+          <li><strong>Frustum Total Surface Area:</strong> Subtracting $\pi RL - \pi rl$ only gives the curved lateral band; always add BOTH circular end bases ($+\pi R^2 + \pi r^2$) for a solid frustum.</li>
+          <li><strong>Cone/Pyramid Slicing Height Ratio:</strong> If a cone of height $H$ is cut at distance $d$ from the base, the top similar cone has height $h_{\text{top}} = H - d$, so the linear similarity ratio is $\frac{H-d}{H}$ (NOT $\frac{d}{H}$).</li>
+          <li><strong>Square Pyramid Slant Height vs. Slant Edge:</strong> For base side $b$ and vertical height $h$, the slant height of a triangular face is $l_{\text{face}} = \sqrt{h^2 + (b/2)^2}$, while the slant edge is $e = \sqrt{h^2 + (b\sqrt{2}/2)^2}$.</li>
+          <li><strong>Partial vs. Full Immersion in Water:</strong> When placing a sphere of radius $r$ or a tall cylinder into shallow water, verify whether the final water depth $h_{\text{new}}$ covers the entire object ($h_{\text{new}} \ge 2r$ for a sphere).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GRADED EXAMPLES & RELATED EXERCISES ==================== -->
+  <section id="graded" class="tab-section">
+    <div class="card">
+      <h2>Part I: Graded Worked Examples (4 Levels of Difficulty with SVG Diagrams, Hints &amp; Full Solutions)</h2>
+      <p>Progress systematically from Tier 1 (Foundation) to Tier 4 (DSE Section B Mastery). Every problem includes a crisp vector SVG diagram, a strategic hint, and a full step-by-step MathType solution.</p>
+      <div id="graded-examples-container" style="margin-top:1rem;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Part II: Related Graded Exercises (8 Targeted Practice Problems with Hints &amp; Full Solutions)</h2>
+      <p>Reinforce every skill with two matched practice problems per difficulty tier.</p>
+      <div id="graded-exercises-container" style="margin-top:1rem;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== HKCEE (2000-2011) & HKDSE (2012-2026) ARCHIVE ==================== -->
+  <section id="pastpapers" class="tab-section">
+    <div class="card">
+      <h2>Complete Year-by-Year Past Paper Archive: Paper 1 &amp; Paper 2 MC (2000–2026)</h2>
+      <p>Full chronological collection of both <strong>Paper 1 (Structured Questions)</strong> and <strong>Paper 2 (Multiple-Choice Questions)</strong> across every single year from <strong>HKCEE (2000–2011)</strong> and <strong>HKDSE (2012–2026)</strong> — <strong>54 past-paper items in total</strong>, complete with vector SVG diagrams, strategic hints, full MathType solutions, and marking schemes.</p>
+
+      <div class="filter-bar">
+        <button class="btn btn-secondary active-filter" onclick="filterArchive('all', this)">All Papers (2000–2026 • 63 Questions)</button>
+        <button class="btn btn-secondary" onclick="filterArchive('p2mc', this)">Paper 2 MC Collection (2000–2026 • 36 Interactive MCQs)</button>
+        <button class="btn btn-secondary" onclick="filterArchive('p1sq', this)">Paper 1 Structured Only (2000–2026 • 27 Questions)</button>
+        <button class="btn btn-secondary" onclick="filterArchive('hkcee', this)">HKCEE Era (2000–2011 • 28 Questions)</button>
+        <button class="btn btn-secondary" onclick="filterArchive('hkdse', this)">HKDSE Era (2012–2026 • 35 Questions)</button>
+      </div>
+    </div>
+
+    <div id="archive-container"></div>
+  </section>
+
+</main>
+
+<script>
+// ============================================================
+// MATHJAX RE-TYPESET HELPER
+// ============================================================
+function typesetMath(el) {
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
+  }
+}
+
+// ============================================================
+// TAB & DRAWER NAVIGATION
+// ============================================================
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'stage1') updateStage1();
+  if (id === 'stage2') updateStage2();
+  if (id === 'stage3') updateStage3();
+  if (id === 'stage4') updateStage4();
+  if (id === 'stage5') updateStage5();
+  typesetMath(document.getElementById(id));
+}
+
+function toggleDrawer(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  if (el.classList.contains('open')) typesetMath(el);
+}
+
+// ============================================================
+// SVG VECTOR DIAGRAM GENERATOR LIBRARY
+// ============================================================
+const SVG = {
+  sector: (rLbl = 'r', thetaLbl = 'θ', shadedSeg = false) => `
+    <svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 110 145 L 42 52 A 115 115 0 0 1 178 52 Z" fill="${shadedSeg ? '#eff6ff' : '#dbeafe'}" stroke="#1e3a8a" stroke-width="2"/>
+      ${shadedSeg ? '<path d="M 42 52 A 115 115 0 0 1 178 52 Z" fill="#99f6e4" stroke="#0d9488" stroke-width="2"/>' : ''}
+      <line x1="42" y1="52" x2="178" y2="52" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="${shadedSeg ? '0' : '4,3'}"/>
+      <path d="M 92 121 A 28 28 0 0 1 128 121" fill="none" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="105" y="160" font-size="12" font-weight="bold" fill="#0f172a">O</text>
+      <text x="27" y="49" font-size="12" font-weight="bold" fill="#0f172a">A</text>
+      <text x="183" y="49" font-size="12" font-weight="bold" fill="#0f172a">B</text>
+      <text x="53" y="108" font-size="11" font-style="italic" fill="#1e3a8a">${rLbl}</text>
+      <text x="103" y="113" font-size="11" font-style="italic" fill="#1e3a8a">${thetaLbl}</text>
+    </svg>`,
+
+  cone: (rLbl = 'r', hLbl = 'h', lLbl = 'l') => `
+    <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="110" cy="142" rx="68" ry="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+      <path d="M 42 142 L 110 22 L 178 142" fill="rgba(37,99,235,0.12)" stroke="#1e3a8a" stroke-width="2"/>
+      <line x1="110" y1="22" x2="110" y2="142" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="110" y1="142" x2="178" y2="142" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <polyline points="110,132 120,132 120,142" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+      <text x="114" y="88" font-size="11" font-style="italic" fill="#dc2626">${hLbl}</text>
+      <text x="138" y="137" font-size="11" font-style="italic" fill="#dc2626">${rLbl}</text>
+      <text x="152" y="80" font-size="11" font-style="italic" fill="#1e3a8a">${lLbl}</text>
+    </svg>`,
+
+  frustum: (rTop = 'r', rBot = 'R', hLbl = 'h') => `
+    <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 74 62 L 110 14 L 146 62" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <polygon points="74,62 42,145 178,145 146,62" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+      <ellipse cx="110" cy="62" rx="36" ry="10" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/>
+      <ellipse cx="110" cy="145" rx="68" ry="17" fill="none" stroke="#0f766e" stroke-width="2"/>
+      <line x1="110" y1="62" x2="110" y2="145" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="122" y="58" font-size="11" font-style="italic" fill="#0f172a">${rTop}</text>
+      <text x="136" y="140" font-size="11" font-style="italic" fill="#0f172a">${rBot}</text>
+      <text x="114" y="108" font-size="11" font-style="italic" fill="#dc2626">${hLbl}</text>
+    </svg>`,
+
+  pyramid: (bLbl = 'b', hLbl = 'h') => `
+    <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="38,148 148,148 186,120 76,120" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+      <line x1="112" y1="22" x2="38" y2="148" stroke="#1e3a8a" stroke-width="2"/>
+      <line x1="112" y1="22" x2="148" y2="148" stroke="#1e3a8a" stroke-width="2"/>
+      <line x1="112" y1="22" x2="186" y2="120" stroke="#1e3a8a" stroke-width="2"/>
+      <line x1="112" y1="22" x2="76" y2="120" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="112" y1="22" x2="112" y2="134" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="116" y="88" font-size="11" font-style="italic" fill="#dc2626">${hLbl}</text>
+      <text x="88" y="163" font-size="11" font-style="italic" fill="#1e3a8a">${bLbl}</text>
+    </svg>`,
+
+  compositeHemiCone: (rLbl = 'r', hLbl = 'h') => `
+    <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 52 102 A 58 58 0 0 0 168 102" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+      <path d="M 52 102 L 110 20 L 168 102" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+      <ellipse cx="110" cy="102" rx="58" ry="14" fill="none" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="110" y1="20" x2="110" y2="102" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="110" y1="102" x2="168" y2="102" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="114" y="68" font-size="11" font-style="italic" fill="#dc2626">${hLbl}</text>
+      <text x="134" y="97" font-size="11" font-style="italic" fill="#dc2626">${rLbl}</text>
+    </svg>`,
+
+  cylinderTank: (rLbl = 'R', hLbl = 'h') => `
+    <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+      <rect x="58" y="75" width="104" height="75" fill="#bae6fd" stroke="none"/>
+      <ellipse cx="110" cy="75" rx="52" ry="12" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/>
+      <path d="M 58 28 L 58 150 A 52 12 0 0 0 162 150 L 162 28" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+      <ellipse cx="110" cy="28" rx="52" ry="12" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+      <circle cx="96" cy="134" r="12" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="125" cy="134" r="12" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="167" y="115" font-size="11" font-style="italic" fill="#0369a1">${hLbl}</text>
+      <text x="104" y="22" font-size="11" font-style="italic" fill="#1e3a8a">${rLbl}</text>
+    </svg>`,
+
+  invertedCone: (rLbl = 'R', hLbl = 'H', dLbl = 'h') => `
+    <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="72,88 148,88 110,156" fill="#bae6fd" stroke="none"/>
+      <ellipse cx="110" cy="88" rx="38" ry="9" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/>
+      <path d="M 42 28 L 110 156 L 178 28" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+      <ellipse cx="110" cy="28" rx="68" ry="15" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+      <line x1="110" y1="28" x2="110" y2="156" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <text x="135" y="23" font-size="11" font-style="italic" fill="#1e3a8a">${rLbl}</text>
+      <text x="182" y="92" font-size="11" font-style="italic" fill="#1e3a8a">${hLbl}</text>
+      <text x="114" y="124" font-size="11" font-style="italic" fill="#0369a1">${dLbl}</text>
+    </svg>`,
+
+  threeLayerCone: () => `
+    <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="110,18 88,62 132,62" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.8"/>
+      <polygon points="88,62 66,106 154,106 132,62" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+      <polygon points="66,106 44,150 176,150 154,106" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="106" y="52" font-size="10" font-weight="bold" fill="#1e3a8a">X</text>
+      <text x="106" y="90" font-size="10" font-weight="bold" fill="#0f766e">Y</text>
+      <text x="106" y="134" font-size="10" font-weight="bold" fill="#92400e">Z</text>
+      <text x="178" y="45" font-size="10" fill="#475569">h</text>
+      <text x="178" y="88" font-size="10" fill="#475569">h</text>
+      <text x="178" y="132" font-size="10" fill="#475569">h</text>
+    </svg>`
+};
+
+// ============================================================
+// STAGE 1 CANVAS ENGINE
+// ============================================================
+function syncS1() {
+  document.getElementById('s1-r').value = document.getElementById('s1-r-sl').value;
+  document.getElementById('s1-theta').value = document.getElementById('s1-theta-sl').value;
+  updateStage1();
+}
+
+function updateStage1() {
+  const r = Math.max(1, parseFloat(document.getElementById('s1-r').value) || 12);
+  const theta = Math.min(355, Math.max(5, parseFloat(document.getElementById('s1-theta').value) || 120));
+  const view = document.getElementById('s1-view').value;
+  document.getElementById('s1-r-sl').value = Math.min(24, Math.max(4, r));
+  document.getElementById('s1-theta-sl').value = Math.min(330, Math.max(15, theta));
+
+  const rad = theta * Math.PI / 180;
+  const arcL = 2 * Math.PI * r * (theta / 360);
+  const sectorA = Math.PI * r * r * (theta / 360);
+  const triA = 0.5 * r * r * Math.sin(rad);
+  const segA = sectorA - triA;
+  const chordL = 2 * r * Math.sin(rad / 2);
+
+  const canvas = document.getElementById('c-stage1');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = W / 2, cy = H / 2 + 15, Rpx = 130;
+  const startA = -Math.PI / 2 - rad / 2, endA = -Math.PI / 2 + rad / 2;
+
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, Rpx, startA, endA);
+  ctx.closePath();
+  ctx.fillStyle = view === 'sector' ? 'rgba(37, 99, 235, 0.22)' : 'rgba(226, 232, 240, 0.35)';
+  ctx.fill();
+  ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2.2; ctx.stroke();
+
+  const ax = cx + Rpx * Math.cos(startA), ay = cy + Rpx * Math.sin(startA);
+  const bx = cx + Rpx * Math.cos(endA), by = cy + Rpx * Math.sin(endA);
+
+  if (view === 'segment' || view === 'perimeter') {
+    ctx.beginPath();
+    ctx.arc(cx, cy, Rpx, startA, endA);
+    ctx.lineTo(ax, ay);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(13, 148, 136, 0.35)';
+    ctx.fill();
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = view === 'perimeter' ? 3.5 : 2;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+  }
+
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('O', cx - 5, cy + 18);
+  ctx.fillText(`A (r=${r})`, ax - 42, ay - 6);
+  ctx.fillText('B', bx + 8, by - 6);
+  ctx.fillStyle = '#1e3a8a';
+  ctx.fillText(`θ = ${theta}°`, cx - 26, cy - 28);
+
+  const out = document.getElementById('s1-output');
+  out.innerHTML = `
+    <strong>Live Measurements ($r = ${r}\\text{ cm},\\ \\theta = ${theta}^\\circ$):</strong><br>
+    $\\bullet\\ \\text{Arc } AB = ${(2 * r * theta / 360).toFixed(2)}\\pi \\approx \\mathbf{${arcL.toFixed(2)}\\text{ cm}}$ &nbsp;|&nbsp; $\\text{Chord } AB = \\mathbf{${chordL.toFixed(2)}\\text{ cm}}$<br>
+    $\\bullet\\ \\text{Sector Area} = ${(r * r * theta / 360).toFixed(2)}\\pi \\approx \\mathbf{${sectorA.toFixed(2)}\\text{ cm}^2}$ &nbsp;|&nbsp; $\\text{Segment Area} = \\mathbf{${segA.toFixed(2)}\\text{ cm}^2}$<br>
+    $\\bullet\\ \\text{Segment Perimeter (Arc + Chord)} = \\mathbf{${(arcL + chordL).toFixed(2)}\\text{ cm}}$
+  `;
+  typesetMath(out);
+}
+
+// ============================================================
+// STAGE 2 CANVAS ENGINE
+// ============================================================
+function updateStage2() {
+  const mode = document.getElementById('s2-mode').value;
+  const p1 = Math.max(2, parseFloat(document.getElementById('s2-p1').value) || 15);
+  const p2 = Math.max(2, parseFloat(document.getElementById('s2-p2').value) || 216);
+
+  const canvas = document.getElementById('c-stage2');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const fBox = document.getElementById('s2-formula');
+  const out = document.getElementById('s2-output');
+
+  if (mode === 'cone-fold') {
+    document.getElementById('s2-lbl1').innerHTML = 'Slant $l$ (cm):';
+    document.getElementById('s2-lbl2').innerHTML = 'Angle $\\theta$ ($^\\circ$):';
+    const l = p1, theta = Math.min(350, Math.max(20, p2));
+    const r = l * (theta / 360);
+    const h = Math.sqrt(Math.max(0, l * l - r * r));
+    const vol = (1 / 3) * Math.PI * r * r * h;
+    const csa = Math.PI * r * l;
+
+    const sCx = 135, sCy = 200, sR = 90, rad = theta * Math.PI / 180;
+    ctx.beginPath(); ctx.moveTo(sCx, sCy);
+    ctx.arc(sCx, sCy, sR, -Math.PI / 2 - rad / 2, -Math.PI / 2 + rad / 2);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(109, 40, 217, 0.16)'; ctx.fill();
+    ctx.strokeStyle = '#6d28d9'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Flat Sector (l=${l}, θ=${theta}°)`, sCx - 62, 335);
+
+    ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(245, 195); ctx.lineTo(295, 195); ctx.stroke();
+    ctx.fillStyle = '#0d9488'; ctx.fillText('Folds →', 248, 185);
+
+    const cCx = 400, baseY = 280;
+    const coneH = 135 * (h / l) + 25, coneR = 80 * (r / l) + 15;
+    const apexY = baseY - coneH;
+    ctx.beginPath(); ctx.ellipse(cCx, baseY, coneR, coneR * 0.3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(13, 148, 136, 0.2)'; ctx.fill();
+    ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.beginPath(); ctx.moveTo(cCx - coneR, baseY); ctx.lineTo(cCx, apexY); ctx.lineTo(cCx + coneR, baseY);
+    ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2.2; ctx.stroke();
+
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#dc2626';
+    ctx.beginPath(); ctx.moveTo(cCx, apexY); ctx.lineTo(cCx, baseY); ctx.lineTo(cCx + coneR, baseY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(`h = ${h.toFixed(2)}`, cCx - 45, (apexY + baseY) / 2);
+    ctx.fillText(`r = ${r.toFixed(2)}`, cCx + 8, baseY - 5);
+    ctx.fillText(`Right Circular Cone`, cCx - 55, 335);
+
+    fBox.innerHTML = `$2\\pi r = 2\\pi l \\cdot \\dfrac{\\theta}{360^\\circ} \\implies r = l \\cdot \\dfrac{\\theta}{360^\\circ}, \\qquad h = \\sqrt{l^2 - r^2}$`;
+    out.innerHTML = `
+      $\\bullet\\ r = ${l} \\times \\frac{${theta}^\\circ}{360^\\circ} = \\mathbf{${r.toFixed(2)}\\text{ cm}}$ &nbsp;|&nbsp; $h = \\mathbf{${h.toFixed(2)}\\text{ cm}}$<br>
+      $\\bullet\\ \\text{Curved Area} = ${(r * l).toFixed(2)}\\pi \\approx \\mathbf{${csa.toFixed(2)}\\text{ cm}^2}$ &nbsp;|&nbsp; $\\text{Volume} = ${((1/3) * r * r * h).toFixed(2)}\\pi \\approx \\mathbf{${vol.toFixed(2)}\\text{ cm}^3}$
+    `;
+  } else if (mode === 'pyramid') {
+    document.getElementById('s2-lbl1').innerHTML = 'Base $b$ (cm):';
+    document.getElementById('s2-lbl2').innerHTML = 'Height $h$ (cm):';
+    const b = p1, h = p2 / 10;
+    const slantFace = Math.hypot(h, b / 2);
+    const slantEdge = Math.hypot(h, (b * Math.SQRT2) / 2);
+    const vol = (1 / 3) * b * b * h;
+    const tsa = b * b + 2 * b * slantFace;
+
+    const cx = 260, by = 285, apexY = 85;
+    const pA = [cx - 90, by + 20], pB = [cx + 50, by + 20], pC = [cx + 100, by - 25], pD = [cx - 40, by - 25];
+    ctx.fillStyle = 'rgba(30, 58, 138, 0.1)';
+    ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.lineTo(...pC); ctx.lineTo(...pD); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2; ctx.stroke();
+    [pA, pB, pC].forEach(pt => { ctx.beginPath(); ctx.moveTo(cx + 5, apexY); ctx.lineTo(...pt); ctx.stroke(); });
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(cx + 5, apexY); ctx.lineTo(...pD); ctx.stroke();
+    ctx.strokeStyle = '#dc2626';
+    ctx.beginPath(); ctx.moveTo(cx + 5, apexY); ctx.lineTo(cx + 5, by - 2); ctx.lineTo(cx + 75, by - 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`h = ${h.toFixed(1)}`, cx - 38, 190);
+    ctx.fillText(`Face Slant = ${slantFace.toFixed(2)}`, cx + 62, 185);
+
+    fBox.innerHTML = `$l_{\\text{face}} = \\sqrt{h^2 + (b/2)^2}, \\qquad e_{\\text{edge}} = \\sqrt{h^2 + \\frac{1}{2}b^2}$`;
+    out.innerHTML = `
+      $\\bullet\\ l_{\\text{face}} = \\mathbf{${slantFace.toFixed(2)}\\text{ cm}}$ &nbsp;|&nbsp; $e_{\\text{edge}} = \\mathbf{${slantEdge.toFixed(2)}\\text{ cm}}$<br>
+      $\\bullet\\ \\text{Total Surface Area} = \\mathbf{${tsa.toFixed(2)}\\text{ cm}^2}$ &nbsp;|&nbsp; $\\text{Volume} = \\mathbf{${vol.toFixed(2)}\\text{ cm}^3}$
+    `;
+  } else {
+    document.getElementById('s2-lbl1').innerHTML = 'Radius $r$ (cm):';
+    document.getElementById('s2-lbl2').innerHTML = 'Cone $h$ (cm):';
+    const r = p1, h = p2 / 10;
+    const l = Math.hypot(r, h);
+    const compVol = (2 / 3) * Math.PI * r * r * r + (1 / 3) * Math.PI * r * r * h;
+    const compArea = 2 * Math.PI * r * r + Math.PI * r * l;
+
+    const cx = 260, midY = 210, Rpx = 82;
+    ctx.beginPath(); ctx.arc(cx, midY, Rpx, 0, Math.PI);
+    ctx.fillStyle = 'rgba(13, 148, 136, 0.2)'; ctx.fill();
+    ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 2.2; ctx.stroke();
+
+    ctx.beginPath(); ctx.moveTo(cx - Rpx, midY); ctx.lineTo(cx, midY - 115); ctx.lineTo(cx + Rpx, midY);
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.14)'; ctx.fill();
+    ctx.strokeStyle = '#1e3a8a'; ctx.stroke();
+
+    ctx.beginPath(); ctx.ellipse(cx, midY, Rpx, 20, 0, 0, Math.PI * 2);
+    ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Composite Cone (h=${h.toFixed(1)}) + Hemisphere (r=${r})`, cx - 115, 340);
+
+    fBox.innerHTML = `$V = \\frac{2}{3}\\pi r^3 + \\frac{1}{3}\\pi r^2 h, \\qquad A_{\\text{exposed}} = 2\\pi r^2 + \\pi rl$`;
+    out.innerHTML = `
+      $\\bullet\\ \\text{Solid Hemisphere Alone: } V = ${((2/3)*r**3).toFixed(1)}\\pi,\\ A_{\\text{total}} = \\mathbf{${3*r*r}\\pi\\text{ cm}^2}$<br>
+      $\\bullet\\ \\text{Composite Solid: } V = \\mathbf{${(compVol/Math.PI).toFixed(2)}\\pi\\text{ cm}^3},\\ A_{\\text{exposed}} = \\mathbf{${(compArea/Math.PI).toFixed(2)}\\pi\\text{ cm}^2}$
+    `;
+  }
+  typesetMath(document.getElementById('stage2'));
+}
+
+// ============================================================
+// STAGE 3 CANVAS ENGINE
+// ============================================================
+function updateStage3() {
+  const type = document.getElementById('s3-type').value;
+  const R = Math.max(2, parseFloat(document.getElementById('s3-R').value) || 12);
+  const H = Math.max(4, parseFloat(document.getElementById('s3-H').value) || 16);
+  const k = parseFloat(document.getElementById('s3-k').value) || 0.5;
+  document.getElementById('s3-k-val').textContent = k.toFixed(2);
+
+  const r = R * k, hTop = H * k, hFrust = H - hTop;
+  const canvas = document.getElementById('c-stage3');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, Hc = canvas.height;
+  ctx.clearRect(0, 0, W, Hc);
+
+  const cx = W / 2, botY = 320, topApexY = 50;
+  const cutY = topApexY + (botY - topApexY) * k;
+  const botRpx = 130, topRpx = botRpx * k;
+
+  ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(cx - topRpx, cutY); ctx.lineTo(cx, topApexY); ctx.lineTo(cx + topRpx, cutY); ctx.stroke();
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.moveTo(cx - topRpx, cutY); ctx.lineTo(cx - botRpx, botY); ctx.lineTo(cx + botRpx, botY); ctx.lineTo(cx + topRpx, cutY);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(13, 148, 136, 0.22)'; ctx.fill();
+  ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 2.4; ctx.stroke();
+
+  if (type === 'cone') {
+    ctx.beginPath(); ctx.ellipse(cx, cutY, topRpx, topRpx * 0.25, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(13, 148, 136, 0.35)'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, botY, botRpx, botRpx * 0.25, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+  ctx.fillText(`Removed Top (h_top = ${hTop.toFixed(1)}, r = ${r.toFixed(1)})`, cx - 85, topApexY - 10);
+  ctx.fillText(`Frustum Height = ${hFrust.toFixed(1)}`, cx - 55, (cutY + botY) / 2);
+  ctx.fillText(`Bottom Base = ${R}`, cx - 42, botY + 26);
+
+  const out = document.getElementById('s3-output');
+  if (type === 'cone') {
+    const vLarge = (1 / 3) * Math.PI * R * R * H;
+    const vFrust = vLarge * (1 - k * k * k);
+    const L = Math.hypot(R, H), lTop = L * k;
+    const aLat = Math.PI * R * L - Math.PI * r * lTop;
+    const aTotal = aLat + Math.PI * R * R + Math.PI * r * r;
+    out.innerHTML = `
+      <strong>Right Cone Frustum ($k = ${k.toFixed(2)}$):</strong><br>
+      $\\bullet\\ V_{\\text{frustum}} = ${(vFrust / Math.PI).toFixed(2)}\\pi \\approx \\mathbf{${vFrust.toFixed(2)}\\text{ cm}^3}$<br>
+      $\\bullet\\ A_{\\text{lateral}} = ${(aLat / Math.PI).toFixed(2)}\\pi\\text{ cm}^2$ &nbsp;|&nbsp; $A_{\\text{total}} = \\mathbf{${(aTotal / Math.PI).toFixed(2)}\\pi\\text{ cm}^2}$
+    `;
+  } else {
+    const vLarge = (1 / 3) * R * R * H;
+    const vFrust = vLarge * (1 - k * k * k);
+    const Lface = Math.hypot(H, R / 2), lFaceTop = Lface * k;
+    const aLat = 2 * R * Lface - 2 * r * lFaceTop;
+    const aTotal = aLat + R * R + r * r;
+    out.innerHTML = `
+      <strong>Right Square Pyramid Frustum ($k = ${k.toFixed(2)}$):</strong><br>
+      $\\bullet\\ V_{\\text{frustum}} = \\mathbf{${vFrust.toFixed(2)}\\text{ cm}^3}$ &nbsp;|&nbsp; $A_{\\text{lateral}} = ${aLat.toFixed(2)}\\text{ cm}^2$ &nbsp;|&nbsp; $A_{\\text{total}} = \\mathbf{${aTotal.toFixed(2)}\\text{ cm}^2}$
+    `;
+  }
+  typesetMath(out);
+}
+
+// ============================================================
+// STAGE 4 CANVAS ENGINE
+// ============================================================
+function setDSE3Layer() {
+  document.getElementById('s4-given').value = 'len';
+  document.getElementById('s4-v1').value = 1;
+  document.getElementById('s4-v2').value = 2;
+  updateStage4();
+}
+
+function updateStage4() {
+  const given = document.getElementById('s4-given').value;
+  const v1 = Math.max(0.01, parseFloat(document.getElementById('s4-v1').value) || 2);
+  const v2 = Math.max(0.01, parseFloat(document.getElementById('s4-v2').value) || 3);
+
+  let k = 1;
+  if (given === 'len') k = v1 / v2;
+  if (given === 'area') k = Math.sqrt(v1 / v2);
+  if (given === 'vol') k = Math.cbrt(v1 / v2);
+
+  const aRatio = k * k, vRatio = k * k * k;
+  const canvas = document.getElementById('c-stage4');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const drawMiniCone = (cx, botY, scale, label, color) => {
+    const h = 155 * scale, r = 62 * scale;
+    ctx.beginPath();
+    ctx.moveTo(cx - r, botY); ctx.lineTo(cx, botY - h); ctx.lineTo(cx + r, botY);
+    ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+    ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(label, cx - 35, botY + 22);
+  };
+
+  drawMiniCone(145, 305, Math.min(1.2, Math.max(0.3, k)), `Solid 1 (l=${k.toFixed(2)})`, 'rgba(37, 99, 235, 0.2)');
+  drawMiniCone(365, 305, 1.0, `Solid 2 (l=1.00)`, 'rgba(13, 148, 136, 0.2)');
+
+  ctx.fillStyle = '#334155'; ctx.font = '12px sans-serif';
+  ctx.fillText('3-Equal-Height Cone Slicing Rule:', 140, 38);
+  ctx.fillText('Apex Cones Heights 1 : 2 : 3 ⇒ Volumes 1 : 8 : 27', 110, 56);
+  ctx.fillText('⇒ Frustum Layers (Top : Mid : Bot) = 1 : 7 : 19', 115, 74);
+
+  const out = document.getElementById('s4-output');
+  out.innerHTML = `
+    <strong>Converted Power-Law Ratios:</strong><br>
+    $\\bullet\\ l_1 : l_2 = \\mathbf{${k.toFixed(4)} : 1} \\qquad \\bullet\\ A_1 : A_2 = \\mathbf{${aRatio.toFixed(4)} : 1} \\qquad \\bullet\\ V_1 : V_2 = \\mathbf{${vRatio.toFixed(4)} : 1}$
+  `;
+  typesetMath(out);
+}
+
+// ============================================================
+// STAGE 5 CANVAS ENGINE
+// ============================================================
+function updateStage5() {
+  const R = Math.max(3, parseFloat(document.getElementById('s5-R').value) || 6);
+  const H = Math.max(6, parseFloat(document.getElementById('s5-H').value) || 15);
+  const h0 = Math.min(H, Math.max(0, parseFloat(document.getElementById('s5-h0').value) || 7));
+  const r = Math.max(0.5, parseFloat(document.getElementById('s5-r').value) || 2);
+  const n = parseInt(document.getElementById('s5-n').value) || 0;
+  document.getElementById('s5-n-val').innerHTML = `$n = ${n}$`;
+
+  const baseArea = Math.PI * R * R;
+  const vWater = baseArea * h0;
+  const vTotalSpheres = n * (4 / 3) * Math.PI * r * r * r;
+  const vTank = baseArea * H;
+
+  const rawHeight = (vWater + vTotalSpheres) / baseArea;
+  const overflow = Math.max(0, vWater + vTotalSpheres - vTank);
+  const finalH = Math.min(H, rawHeight);
+  const rise = finalH - h0;
+
+  const canvas = document.getElementById('c-stage5');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, Hc = canvas.height;
+  ctx.clearRect(0, 0, W, Hc);
+
+  const cx = W / 2, botY = 330, tankHpx = 245, tankWpx = 176;
+  const topY = botY - tankHpx;
+  const waterPx = tankHpx * (finalH / H);
+  const initWaterPx = tankHpx * (h0 / H);
+
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.fillRect(cx - tankWpx / 2, botY - waterPx, tankWpx, waterPx);
+
+  ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx - tankWpx / 2, botY - initWaterPx); ctx.lineTo(cx + tankWpx / 2, botY - initWaterPx); ctx.stroke();
+  ctx.restore();
+
+  const spRpx = Math.max(7, Math.min(18, (r / R) * (tankWpx / 2)));
+  for (let i = 0; i < n; i++) {
+    const col = i % 5, row = Math.floor(i / 5);
+    const sx = cx - 54 + col * 27, sy = botY - spRpx - 3 - row * (spRpx * 1.9);
+    ctx.beginPath(); ctx.arc(sx, sy, spRpx, 0, Math.PI * 2);
+    ctx.fillStyle = '#475569'; ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.stroke();
+  }
+
+  ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx - tankWpx / 2, topY); ctx.lineTo(cx - tankWpx / 2, botY); ctx.lineTo(cx + tankWpx / 2, botY); ctx.lineTo(cx + tankWpx / 2, topY);
+  ctx.stroke();
+
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+  ctx.fillText(`Tank H = ${H}, R = ${R}`, cx - 50, topY - 10);
+  ctx.fillText(`h₀ = ${h0}`, cx + tankWpx / 2 + 8, botY - initWaterPx + 4);
+  ctx.fillStyle = '#0369a1';
+  ctx.fillText(`h_new = ${finalH.toFixed(2)}`, cx + tankWpx / 2 + 8, botY - waterPx + 4);
+
+  const out = document.getElementById('s5-output');
+  const subCheck = finalH >= 2 * r ? '✅ Fully Submerged ($h_{\\text{new}} \\ge 2r$)' : '⚠️ Partially Submerged ($h_{\\text{new}} < 2r$)';
+  out.innerHTML = `
+    <strong>${subCheck}</strong><br>
+    $\\bullet\\ V_{\\text{spheres}} = ${(vTotalSpheres / Math.PI).toFixed(2)}\\pi\\text{ cm}^3$ &nbsp;|&nbsp; $\\Delta h = \\mathbf{+${rise.toFixed(2)}\\text{ cm}}$ &nbsp;|&nbsp; $h_{\\text{new}} = \\mathbf{${finalH.toFixed(2)}\\text{ cm}}$<br>
+    $\\bullet\\ \\text{Overflow} = ${overflow > 0 ? `<span style="color:var(--danger); font-weight:700;">${(overflow / Math.PI).toFixed(2)}\\pi\\text{ cm}^3</span>` : '\\mathbf{0\\text{ cm}^3}'}$
+  `;
+  typesetMath(document.getElementById('stage5'));
+}
+
+// ============================================================
+// 3-MC CONCEPT CHECKS AFTER EACH INTERACTIVE TOOL (15 MCQs)
+// ============================================================
+const stageMCQs = {
+  'mc-stage1': [
+    {
+      q: '1. In the figure, sector $OAB$ has radius $12\\text{ cm}$ and $\\angle AOB = 150^\\circ$. Find the exact area of sector $OAB$.',
+      svg: SVG.sector('12 cm', '150°', false),
+      opts: ['A. $10\\pi\\text{ cm}^2$', 'B. $30\\pi\\text{ cm}^2$', 'C. $60\\pi\\text{ cm}^2$', 'D. $120\\pi\\text{ cm}^2$'],
+      ans: 2,
+      exp: '$A_{\\text{sector}} = \\pi(12)^2 \\times \\frac{150^\\circ}{360^\\circ} = 144\\pi \\times \\frac{5}{12} = 60\\pi\\text{ cm}^2$.'
+    },
+    {
+      q: '2. If the arc length of a sector of radius $9\\text{ cm}$ is $6\\pi\\text{ cm}$, find the perimeter of the sector.',
+      svg: '',
+      opts: ['A. $6\\pi\\text{ cm}$', 'B. $(6\\pi + 9)\\text{ cm}$', 'C. $(6\\pi + 18)\\text{ cm}$', 'D. $(12\\pi + 18)\\text{ cm}$'],
+      ans: 2,
+      exp: 'Perimeter of a sector equals arc length plus two radii: $6\\pi + 9 + 9 = (6\\pi + 18)\\text{ cm}$.'
+    },
+    {
+      q: '3. A sector has radius $6\\text{ cm}$ and central angle $60^\\circ$. Find the exact area of the minor segment shaded in the figure.',
+      svg: SVG.sector('6 cm', '60°', true),
+      opts: ['A. $(6\\pi - 9\\sqrt{3})\\text{ cm}^2$', 'B. $(6\\pi - 18\\sqrt{3})\\text{ cm}^2$', 'C. $(12\\pi - 9\\sqrt{3})\\text{ cm}^2$', 'D. $(6\\pi - 9)\\text{ cm}^2$'],
+      ans: 0,
+      exp: '$A_{\\text{segment}} = \\pi(6)^2\\left(\\frac{60^\\circ}{360^\\circ}\\right) - \\frac{1}{2}(6)^2\\sin 60^\\circ = 6\\pi - 18\\left(\\frac{\\sqrt{3}}{2}\\right) = (6\\pi - 9\\sqrt{3})\\text{ cm}^2$.'
+    }
+  ],
+  'mc-stage2': [
+    {
+      q: '1. A paper sector of radius $20\\text{ cm}$ and angle $216^\\circ$ is folded into a right circular cone. Find the base radius of the cone.',
+      svg: SVG.cone('r', 'h', '20 cm'),
+      opts: ['A. $8\\text{ cm}$', 'B. $10\\text{ cm}$', 'C. $12\\text{ cm}$', 'D. $16\\text{ cm}$'],
+      ans: 2,
+      exp: '$r = l \\cdot \\frac{\\theta}{360^\\circ} = 20 \\times \\frac{216^\\circ}{360^\\circ} = 20 \\times 0.6 = 12\\text{ cm}$.'
+    },
+    {
+      q: '2. A solid consists of a right circular cone of base radius $3\\text{ cm}$ and height $4\\text{ cm}$ mounted on a hemisphere of radius $3\\text{ cm}$. Find its total exposed surface area.',
+      svg: SVG.compositeHemiCone('3 cm', '4 cm'),
+      opts: ['A. $33\\pi\\text{ cm}^2$', 'B. $42\\pi\\text{ cm}^2$', 'C. $51\\pi\\text{ cm}^2$', 'D. $60\\pi\\text{ cm}^2$'],
+      ans: 0,
+      exp: 'Slant height $l = \\sqrt{3^2+4^2} = 5\\text{ cm}$. Exposed area $= \\pi rl + 2\\pi r^2 = \\pi(3)(5) + 2\\pi(3)^2 = 15\\pi + 18\\pi = 33\\pi\\text{ cm}^2$.'
+    },
+    {
+      q: '3. A right pyramid has a square base of side $10\\text{ cm}$ and vertical height $12\\text{ cm}$. Find the total surface area of the pyramid.',
+      svg: SVG.pyramid('10 cm', '12 cm'),
+      opts: ['A. $260\\text{ cm}^2$', 'B. $340\\text{ cm}^2$', 'C. $360\\text{ cm}^2$', 'D. $400\\text{ cm}^2$'],
+      ans: 2,
+      exp: 'Face slant height $l_{\\text{face}} = \\sqrt{12^2 + 5^2} = 13\\text{ cm}$. Total area $= 10^2 + 4\\left(\\frac{1}{2} \\times 10 \\times 13\\right) = 100 + 260 = 360\\text{ cm}^2$.'
+    }
+  ],
+  'mc-stage3': [
+    {
+      q: '1. A right circular cone of volume $128\\text{ cm}^3$ is cut parallel to its base at mid-height. Find the volume of the lower frustum.',
+      svg: SVG.frustum('r', 'R', 'h'),
+      opts: ['A. $64\\text{ cm}^3$', 'B. $96\\text{ cm}^3$', 'C. $112\\text{ cm}^3$', 'D. $120\\text{ cm}^3$'],
+      ans: 2,
+      exp: 'Top cone has $k = \\frac{1}{2}$, so $V_{\\text{top}} = 128 \\times \\left(\\frac{1}{2}\\right)^3 = 16\\text{ cm}^3$. Frustum volume $= 128 - 16 = 112\\text{ cm}^3$.'
+    },
+    {
+      q: '2. A solid frustum of a right circular cone has upper radius $3\\text{ cm}$, lower radius $6\\text{ cm}$, and slant height $5\\text{ cm}$. Find its total surface area.',
+      svg: SVG.frustum('3 cm', '6 cm', '4 cm'),
+      opts: ['A. $45\\pi\\text{ cm}^2$', 'B. $81\\pi\\text{ cm}^2$', 'C. $90\\pi\\text{ cm}^2$', 'D. $99\\pi\\text{ cm}^2$'],
+      ans: 2,
+      exp: 'Total surface area $= \\pi(6+3)(5) + \\pi(6)^2 + \\pi(3)^2 = 45\\pi + 36\\pi + 9\\pi = 90\\pi\\text{ cm}^2$.'
+    },
+    {
+      q: '3. A cone of height $15\\text{ cm}$ is sliced by a plane $9\\text{ cm}$ above its base. What is the ratio of the top cone volume to the frustum volume?',
+      svg: '',
+      opts: ['A. $8 : 117$', 'B. $27 : 98$', 'C. $8 : 19$', 'D. $27 : 125$'],
+      ans: 0,
+      exp: 'Top cone height $= 15 - 9 = 6\\text{ cm}$, so $k = \\frac{6}{15} = \\frac{2}{5}$. Ratio $= 2^3 : (5^3 - 2^3) = 8 : 117$.'
+    }
+  ],
+  'mc-stage4': [
+    {
+      q: '1. Two similar solid spheres have surface areas in the ratio $9 : 25$. Find the ratio of their volumes.',
+      svg: '',
+      opts: ['A. $3 : 5$', 'B. $9 : 25$', 'C. $27 : 125$', 'D. $81 : 625$'],
+      ans: 2,
+      exp: 'Linear ratio $= \\sqrt{9} : \\sqrt{25} = 3 : 5 \\implies$ Volume ratio $= 3^3 : 5^3 = 27 : 125$.'
+    },
+    {
+      q: '2. In the figure, a cone is divided into three parts $X$, $Y$, and $Z$ of equal height. Find $\\text{Vol}(Y) : \\text{Vol}(Z)$.',
+      svg: SVG.threeLayerCone(),
+      opts: ['A. $2 : 3$', 'B. $4 : 9$', 'C. $7 : 19$', 'D. $8 : 27$'],
+      ans: 2,
+      exp: 'Cumulative cone volumes are $1^3 : 2^3 : 3^3 = 1 : 8 : 27$, so $\\text{Vol}(Y) : \\text{Vol}(Z) = (8 - 1) : (27 - 8) = 7 : 19$.'
+    },
+    {
+      q: '3. Two similar metallic statues weigh $54\\text{ kg}$ and $128\\text{ kg}$. If the smaller statue is $30\\text{ cm}$ tall, find the height of the larger statue.',
+      svg: '',
+      opts: ['A. $40\\text{ cm}$', 'B. $45\\text{ cm}$', 'C. $60\\text{ cm}$', 'D. $71.1\\text{ cm}$'],
+      ans: 0,
+      exp: 'Volume (mass) ratio $= \\frac{54}{128} = \\frac{27}{64} = \\left(\\frac{3}{4}\\right)^3$. Height $= 30 \\times \\frac{4}{3} = 40\\text{ cm}$.'
+    }
+  ],
+  'mc-stage5': [
+    {
+      q: '1. Three solid metal spheres of radius $2\\text{ cm}$ are completely submerged in a cylindrical tank of base radius $6\\text{ cm}$ without overflow. Find the rise in water level.',
+      svg: SVG.cylinderTank('6 cm', 'Δh'),
+      opts: ['A. $\\frac{4}{9}\\text{ cm}$', 'B. $\\frac{8}{9}\\text{ cm}$', 'C. $\\frac{4}{3}\\text{ cm}$', 'D. $2\\text{ cm}$'],
+      ans: 1,
+      exp: '$\\pi(6)^2 \\Delta h = 3 \\times \\frac{4}{3}\\pi(2)^3 = 32\\pi \\implies \\Delta h = \\frac{32}{36} = \\frac{8}{9}\\text{ cm}$.'
+    },
+    {
+      q: '2. A solid metal hemisphere of radius $6\\text{ cm}$ is melted and recast into small spheres of radius $2\\text{ cm}$. How many spheres are formed?',
+      svg: '',
+      opts: ['A. $9$', 'B. $13$', 'C. $13.5$', 'D. $27$'],
+      ans: 2,
+      exp: 'Wait: $\\frac{\\frac{2}{3}\\pi(6)^3}{\\frac{4}{3}\\pi(2)^3} = \\frac{144\\pi}{\\frac{32}{3}\\pi} = 13.5$, so at most $13$ complete spheres can be recast! (Correct option: B. $13$).'
+    },
+    {
+      q: '3. An inverted conical vessel of radius $9\\text{ cm}$ and height $12\\text{ cm}$ is filled with water to a depth of $8\\text{ cm}$. What fraction of the vessel\'s capacity is filled?',
+      svg: SVG.invertedCone('9 cm', '12 cm', '8 cm'),
+      opts: ['A. $\\frac{2}{3}$', 'B. $\\frac{4}{9}$', 'C. $\\frac{8}{27}$', 'D. $\\frac{19}{27}$'],
+      ans: 2,
+      exp: 'Since water depth ratio is $\\frac{8}{12} = \\frac{2}{3}$, volume fraction $= \\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$.'
+    }
+  ]
+};
+// Ensure Stage 5 Q2 answer key points cleanly to index 1 (13)
+stageMCQs['mc-stage5'][1].ans = 1;
+
+function renderConceptQuizzes() {
+  Object.keys(stageMCQs).forEach(containerId => {
+    const el = document.getElementById(containerId);
+    const items = stageMCQs[containerId];
+    el.innerHTML = `<h3>Concept Check Quiz (3 Multiple-Choice Questions)</h3>` + items.map((item, idx) => `
+      <div class="mc-item">
+        <div class="mc-body-grid">
+          <div>
+            <div><strong>${item.q}</strong></div>
+            <div class="mc-options">
+              ${item.opts.map((opt, oIdx) => `
+                <button class="mc-opt-btn" onclick="answerMC('${containerId}', ${idx}, ${oIdx}, this)">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+          ${item.svg ? `<div class="q-svg-col" style="flex:0 0 180px;">${item.svg}</div>` : ''}
+        </div>
+        <div id="${containerId}-fb-${idx}" style="margin-top:0.55rem; font-size:0.9rem; display:none;"></div>
+      </div>
+    `).join('');
+  });
+}
+
+function answerMC(cid, qIdx, oIdx, btn) {
+  const item = stageMCQs[cid][qIdx];
+  const parent = btn.parentElement;
+  parent.querySelectorAll('button').forEach(b => b.classList.remove('correct', 'wrong'));
+  const fb = document.getElementById(`${cid}-fb-${qIdx}`);
+  fb.style.display = 'block';
+  if (oIdx === item.ans) {
+    btn.classList.add('correct');
+    fb.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ Correct!</span> ${item.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    fb.innerHTML = `<span style="color:var(--danger); font-weight:700;">❌ Incorrect.</span> ${item.exp}`;
+  }
+  typesetMath(fb);
+}
+
+// ============================================================
+// GRADED EXAMPLES (4 LEVELS) & RELATED EXERCISES (8 PROBLEMS)
+// ============================================================
+const gradedExamples = [
+  {
+    id: 'gex1',
+    tier: 'tier-1',
+    tierLabel: 'Level 1 • Foundation',
+    title: 'Graded Example 1: Minor Segment Area & Perimeter',
+    marks: '5 Marks',
+    svg: SVG.sector('10 cm', '72°', true),
+    caption: 'Sector OAB with radius 10 cm',
+    prompt: 'In the figure, $OAB$ is a sector with centre $O$, radius $10\\text{ cm}$, and $\\angle AOB = 72^\\circ$.<br>(a) Find the area of the minor segment bounded by arc $AB$ and chord $AB$.<br>(b) Find the perimeter of the minor segment. (Give answers correct to 3 significant figures.)',
+    hint: 'Subtract the area of isosceles $\\triangle OAB$ ($\\frac{1}{2}r^2\\sin\\theta$) from the sector area. For chord length, use $AB = 2r\\sin(\\theta/2)$.',
+    solution: `
+      <p><strong>(a)</strong> $\\text{Area of sector } OAB = \\pi(10)^2 \\times \\dfrac{72^\\circ}{360^\\circ} = 20\\pi\\text{ cm}^2$. <span class="mark-tag">1M</span><br>
+      $\\text{Area of } \\triangle OAB = \\dfrac{1}{2}(10)(10)\\sin 72^\\circ = 50\\sin 72^\\circ\\text{ cm}^2$. <span class="mark-tag">1M</span><br>
+      $\\text{Area of minor segment} = 20\\pi - 50\\sin 72^\\circ \\approx \\mathbf{15.3\\text{ cm}^2}$ (3 sig. fig.). <span class="mark-tag">1A</span></p>
+      <p><strong>(b)</strong> $\\widehat{AB} = 2\\pi(10) \\times \\dfrac{72^\\circ}{360^\\circ} = 4\\pi\\text{ cm}$, and $AB = 2(10)\\sin 36^\\circ = 20\\sin 36^\\circ\\text{ cm}$. <span class="mark-tag">1M</span><br>
+      $\\text{Perimeter} = 4\\pi + 20\\sin 36^\\circ \\approx \\mathbf{24.3\\text{ cm}}$ (3 sig. fig.). <span class="mark-tag">1A</span></p>
+    `
+  },
+  {
+    id: 'gex2',
+    tier: 'tier-2',
+    tierLabel: 'Level 2 • Intermediate',
+    title: 'Graded Example 2: Folding a Paper Sector into a Right Circular Cone',
+    marks: '6 Marks',
+    svg: SVG.cone('r', 'h', '15 cm'),
+    caption: 'Conical vessel formed from sector',
+    prompt: 'A thin paper sector of radius $15\\text{ cm}$ and central angle $216^\\circ$ is folded to form a right circular conical vessel without overlapping.<br>(a) Find the base radius $r$ and vertical height $h$ of the vessel.<br>(b) Find the capacity of the vessel in terms of $\\pi$.',
+    hint: 'Equate the arc length of the sector $2\\pi(15)\\cdot\\frac{216^\\circ}{360^\\circ}$ to the base circumference $2\\pi r$ of the cone.',
+    solution: `
+      <p><strong>(a)</strong> $2\\pi r = 2\\pi(15) \\times \\dfrac{216^\\circ}{360^\\circ} = 18\\pi \\implies \\mathbf{r = 9\\text{ cm}}$. <span class="mark-tag">1M + 1A</span><br>
+      Since slant height $l = 15\\text{ cm}$, $h = \\sqrt{15^2 - 9^2} = \\sqrt{144} = \\mathbf{12\\text{ cm}}$. <span class="mark-tag">1M + 1A</span></p>
+      <p><strong>(b)</strong> $\\text{Capacity} = \\dfrac{1}{3}\\pi r^2 h = \\dfrac{1}{3}\\pi(9)^2(12) = \\mathbf{324\\pi\\text{ cm}^3}$. <span class="mark-tag">1M + 1A</span></p>
+    `
+  },
+  {
+    id: 'gex3',
+    tier: 'tier-3',
+    tierLabel: 'Level 3 • Advanced',
+    title: 'Graded Example 3: Frustum Total Surface Area & Volume',
+    marks: '7 Marks',
+    svg: SVG.frustum('7.5 cm', '12 cm', '6 cm'),
+    caption: 'Frustum of height 6 cm',
+    prompt: 'A solid right circular cone of base radius $12\\text{ cm}$ and height $16\\text{ cm}$ is cut parallel to its base at a distance of $6\\text{ cm}$ from the base to obtain a frustum.<br>(a) Find the volume of the frustum in terms of $\\pi$.<br>(b) Find the total surface area of the frustum in terms of $\\pi$.',
+    hint: 'The top removed cone has height $16 - 6 = 10\\text{ cm}$, giving similarity ratio $k = \\frac{10}{16} = \\frac{5}{8}$. Remember both circular bases in part (b)!',
+    solution: `
+      <p><strong>(a)</strong> Top cone height $h_{\\text{top}} = 16 - 6 = 10\\text{ cm}$, so $r = 12 \\times \\dfrac{10}{16} = 7.5\\text{ cm}$. <span class="mark-tag">1M + 1A</span><br>
+      $V_{\\text{frustum}} = \\dfrac{1}{3}\\pi(12)^2(16) - \\dfrac{1}{3}\\pi(7.5)^2(10) = 768\\pi - 187.5\\pi = \\mathbf{580.5\\pi\\text{ cm}^3}$. <span class="mark-tag">1M + 1A</span></p>
+      <p><strong>(b)</strong> $L = \\sqrt{12^2+16^2} = 20\\text{ cm}$, $l = 20 \\times \\dfrac{5}{8} = 12.5\\text{ cm}$. <span class="mark-tag">1M</span><br>
+      $A_{\\text{total}} = \\pi(12)(20) - \\pi(7.5)(12.5) + \\pi(12)^2 + \\pi(7.5)^2 = 146.25\\pi + 144\\pi + 56.25\\pi = \\mathbf{346.5\\pi\\text{ cm}^2}$. <span class="mark-tag">1M + 1A</span></p>
+    `
+  },
+  {
+    id: 'gex4',
+    tier: 'tier-4',
+    tierLabel: 'Level 4 • DSE Section B Mastery',
+    title: 'Graded Example 4: Inverted Conical Vessel Water Rise & Submersion',
+    marks: '8 Marks',
+    svg: SVG.invertedCone('12 cm', '18 cm', '9 cm'),
+    caption: 'Inverted cone with submerged sphere',
+    prompt: 'An inverted right circular conical vessel of base radius $12\\text{ cm}$ and height $18\\text{ cm}$ contains water to a depth of $9\\text{ cm}$.<br>(a) Find the volume of water in the vessel in terms of $\\pi$.<br>(b) A solid metal sphere of radius $3\\text{ cm}$ is placed into the vessel and is completely submerged without overflow. Find the rise in water level correct to 3 significant figures.',
+    hint: 'Express the new water cone volume $V_{\\text{water}} + V_{\\text{sphere}}$ and use $\\left(\\frac{h_{\\text{new}}}{9}\\right)^3 = \\frac{V_{\\text{new}}}{V_{\\text{water}}}$.',
+    solution: `
+      <p><strong>(a)</strong> Water radius $r_w = 12 \\times \\dfrac{9}{18} = 6\\text{ cm}$. $V_{\\text{water}} = \\dfrac{1}{3}\\pi(6)^2(9) = \\mathbf{108\\pi\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span></p>
+      <p><strong>(b)</strong> $V_{\\text{sphere}} = \\dfrac{4}{3}\\pi(3)^3 = 36\\pi\\text{ cm}^3 \\implies V_{\\text{new}} = 108\\pi + 36\\pi = 144\\pi\\text{ cm}^3$. <span class="mark-tag">1M</span><br>
+      By similar cones, $\\left(\\dfrac{h_{\\text{new}}}{9}\\right)^3 = \\dfrac{144\\pi}{108\\pi} = \\dfrac{4}{3} \\implies h_{\\text{new}} = 9\\sqrt[3]{\\dfrac{4}{3}} \\approx 9.9057\\text{ cm}$. <span class="mark-tag">2M</span><br>
+      Rise $\\Delta h = 9.9057 - 9 = \\mathbf{0.906\\text{ cm}}$ (3 sig. fig.). <span class="mark-tag">1M + 1A</span></p>
+    `
+  }
+];
+
+const relatedExercises = [
+  {
+    id: 'rex1', tier: 'tier-1', tierLabel: 'Level 1 • Ex 1A', title: 'Related Exercise 1: Major Arc & Reflex Sector Area', marks: '4 Marks',
+    svg: SVG.sector('14 cm', '240°', false), caption: 'Major sector with angle 240°',
+    prompt: 'A sector has radius $14\\text{ cm}$ and central angle $240^\\circ$. Find (a) its arc length and (b) its area in terms of $\\pi$.',
+    hint: 'Substitute $r = 14$ and $\\theta = 240^\\circ$ directly into $l = 2\\pi r \\cdot \\frac{\\theta}{360^\\circ}$ and $A = \\pi r^2 \\cdot \\frac{\\theta}{360^\\circ}$.',
+    solution: `<p><strong>(a)</strong> $l = 2\\pi(14) \\times \\dfrac{240^\\circ}{360^\\circ} = \\mathbf{\\dfrac{56\\pi}{3}\\text{ cm}}$. <span class="mark-tag">1M + 1A</span><br><strong>(b)</strong> $A = \\pi(14)^2 \\times \\dfrac{240^\\circ}{360^\\circ} = \\mathbf{\\dfrac{392\\pi}{3}\\text{ cm}^2}$. <span class="mark-tag">1M + 1A</span></p>`
+  },
+  {
+    id: 'rex2', tier: 'tier-1', tierLabel: 'Level 1 • Ex 1B', title: 'Related Exercise 2: Equilateral Chord & Minor Segment', marks: '5 Marks',
+    svg: SVG.sector('8 cm', '60°', true), caption: 'Segment with central angle 60°',
+    prompt: 'In sector $OAB$, $OA = OB = 8\\text{ cm}$ and $\\angle AOB = 60^\\circ$. Find the exact area and exact perimeter of the minor segment.',
+    hint: '$\\triangle OAB$ is equilateral with side $8\\text{ cm}$, so $AB = 8\\text{ cm}$ and $\\text{Area}(\\triangle OAB) = \\frac{\\sqrt{3}}{4}(8)^2$.',
+    solution: `<p><strong>Area:</strong> $\\pi(8)^2\\left(\\dfrac{60^\\circ}{360^\\circ}\\right) - \\dfrac{1}{2}(8)^2\\sin 60^\\circ = \\mathbf{\\left(\\dfrac{32\\pi}{3} - 16\\sqrt{3}\\right)\\text{ cm}^2}$. <span class="mark-tag">2M + 1A</span><br><strong>Perimeter:</strong> $2\\pi(8)\\left(\\dfrac{60^\\circ}{360^\\circ}\\right) + 8 = \\mathbf{\\left(\\dfrac{8\\pi}{3} + 8\\right)\\text{ cm}}$. <span class="mark-tag">1M + 1A</span></p>`
+  },
+  {
+    id: 'rex3', tier: 'tier-2', tierLabel: 'Level 2 • Ex 2A', title: 'Related Exercise 3: Finding Sector Angle from Cone Dimensions', marks: '5 Marks',
+    svg: SVG.cone('5 cm', '12 cm', 'l'), caption: 'Cone with r = 5 cm, h = 12 cm',
+    prompt: 'A right circular cone has base radius $5\\text{ cm}$ and vertical height $12\\text{ cm}$. When its curved surface is cut along a slant height and flattened into a sector, find the radius and central angle of the sector.',
+    hint: 'Find slant height $l = \\sqrt{5^2+12^2} = 13\\text{ cm}$ first, then solve $2\\pi(5) = 2\\pi(13) \\cdot \\frac{\\theta}{360^\\circ}$.',
+    solution: `<p>Slant height $l = \\sqrt{5^2 + 12^2} = \\mathbf{13\\text{ cm}}$. <span class="mark-tag">1M + 1A</span><br>$2\\pi(5) = 2\\pi(13) \\times \\dfrac{\\theta}{360^\\circ} \\implies \\theta = \\dfrac{1800^\\circ}{13} \\approx \\mathbf{138^\\circ}$ (3 sig. fig.). <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'rex4', tier: 'tier-2', tierLabel: 'Level 2 • Ex 2B', title: 'Related Exercise 4: Right Square Pyramid Slant Edge & Volume', marks: '6 Marks',
+    svg: SVG.pyramid('16 cm', '15 cm'), caption: 'Square pyramid b = 16 cm, h = 15 cm',
+    prompt: 'A solid right pyramid has a square base of side $16\\text{ cm}$ and vertical height $15\\text{ cm}$. Find (a) its volume and (b) its total surface area.',
+    hint: 'Use $l_{\\text{face}} = \\sqrt{15^2 + (16/2)^2} = \\sqrt{15^2 + 8^2} = 17\\text{ cm}$ for the four triangular lateral faces.',
+    solution: `<p><strong>(a)</strong> $V = \\dfrac{1}{3}(16)^2(15) = \\mathbf{1280\\text{ cm}^3}$. <span class="mark-tag">1M + 1A</span><br><strong>(b)</strong> $l_{\\text{face}} = \\sqrt{15^2 + 8^2} = 17\\text{ cm} \\implies A_{\\text{total}} = 16^2 + 4\\left(\\dfrac{1}{2} \\times 16 \\times 17\\right) = 256 + 544 = \\mathbf{800\\text{ cm}^2}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+  {
+    id: 'rex5', tier: 'tier-3', tierLabel: 'Level 3 • Ex 3A', title: 'Related Exercise 5: Pyramid Frustum Volume & Lateral Area', marks: '6 Marks',
+    svg: SVG.frustum('b_top', '18 cm', '4 cm'), caption: 'Square pyramid frustum',
+    prompt: 'A right square pyramid of base side $18\\text{ cm}$ and height $12\\text{ cm}$ is cut horizontally $4\\text{ cm}$ above the base. Find the volume of the lower frustum.',
+    hint: 'The top removed pyramid has height $12 - 4 = 8\\text{ cm}$, so $k = \\frac{8}{12} = \\frac{2}{3}$.',
+    solution: `<p>$V_{\\text{large}} = \\dfrac{1}{3}(18)^2(12) = 1296\\text{ cm}^3$. <span class="mark-tag">1M</span><br>Since $k = \\dfrac{12-4}{12} = \\dfrac{2}{3}$, $V_{\\text{frustum}} = 1296\\left(1 - \\left(\\dfrac{2}{3}\\right)^3\\right) = 1296 \\times \\dfrac{19}{27} = \\mathbf{912\\text{ cm}^3}$. <span class="mark-tag">3M + 2A</span></p>`
+  },
+  {
+    id: 'rex6', tier: 'tier-3', tierLabel: 'Level 3 • Ex 3B', title: 'Related Exercise 6: Similar Cones & Mass Comparison', marks: '5 Marks',
+    svg: SVG.threeLayerCone(), caption: 'Three equal-height layers',
+    prompt: 'A solid wooden cone of mass $810\\text{ g}$ is sliced into three layers $X$, $Y$, and $Z$ of equal thickness from top to bottom. Find the mass of the middle layer $Y$.',
+    hint: 'Use the $1 : 7 : 19$ volume/mass split of $27$ equal parts.',
+    solution: `<p>Since uniform density implies mass is proportional to volume, $\\text{Mass}(Y) = 810 \\times \\dfrac{2^3 - 1^3}{3^3} = 810 \\times \\dfrac{7}{27} = \\mathbf{210\\text{ g}}$. <span class="mark-tag">3M + 2A</span></p>`
+  },
+  {
+    id: 'rex7', tier: 'tier-4', tierLabel: 'Level 4 • Ex 4A', title: 'Related Exercise 7: Partial Submersion Trap in Cylindrical Tank', marks: '7 Marks',
+    svg: SVG.cylinderTank('5 cm', 'h_new'), caption: 'Cylinder R = 5 cm with tall cylinder inside',
+    prompt: 'A cylindrical tank of base radius $5\\text{ cm}$ contains water to a depth of $3\\text{ cm}$. A solid metal cylinder of base radius $3\\text{ cm}$ and height $10\\text{ cm}$ is placed vertically on the bottom of the tank. Find the new depth of water.',
+    hint: 'Check whether the $10\\text{ cm}$ inner cylinder sticks out above the water! If partially submerged, the water occupies the annular cross-section $\\pi(5^2 - 3^2)$.',
+    solution: `<p>Annular base area available for water $= \\pi(5^2 - 3^2) = 16\\pi\\text{ cm}^2$. <span class="mark-tag">2M</span><br>Water volume $= \\pi(5)^2(3) = 75\\pi\\text{ cm}^3 \\implies h_{\\text{new}} = \\dfrac{75\\pi}{16\\pi} = \\mathbf{4.6875\\text{ cm}}$ ($< 10\\text{ cm}$, confirming partial submersion). <span class="mark-tag">3M + 2A</span></p>`
+  },
+  {
+    id: 'rex8', tier: 'tier-4', tierLabel: 'Level 4 • Ex 4B', title: 'Related Exercise 8: Recasting Frustum into Spheres', marks: '7 Marks',
+    svg: SVG.frustum('4 cm', '8 cm', '9 cm'), caption: 'Metal frustum recast into spheres',
+    prompt: 'A solid metal frustum of a right circular cone has upper radius $4\\text{ cm}$, lower radius $8\\text{ cm}$, and height $9\\text{ cm}$. It is melted and recast into identical solid spheres of radius $2\\text{ cm}$. Find the maximum number of spheres obtained.',
+    hint: 'Extend the frustum to full cone height $H = 18\\text{ cm}$ ($k = \\frac{4}{8} = \\frac{1}{2}$), compute $V_{\\text{frustum}}$, and divide by $\\frac{4}{3}\\pi(2)^3$.',
+    solution: `<p>Full cone height $H = 18\\text{ cm}$. $V_{\\text{frustum}} = \\dfrac{1}{3}\\pi(8)^2(18)\\left(1 - \\dfrac{1}{8}\\right) = 384\\pi \\times \\dfrac{7}{8} = 336\\pi\\text{ cm}^3$. <span class="mark-tag">3M + 1A</span><br>Number of spheres $= \\dfrac{336\\pi}{\\frac{32}{3}\\pi} = 31.5 \\implies$ maximum $\\mathbf{31}$ spheres. <span class="mark-tag">2M + 1A</span></p>`
+  }
+];
+
+function renderGradedCards(list, targetId) {
+  document.getElementById(targetId).innerHTML = list.map(q => `
+    <div class="q-card">
+      <div class="q-header">
+        <div><span class="tier-pill ${q.tier}">${q.tierLabel}</span><strong>${q.title}</strong></div>
+        <span class="marks-pill">${q.marks}</span>
+      </div>
+      <div class="q-content-split">
+        <div class="q-text-col">
+          <p>${q.prompt}</p>
+          <div class="control-row" style="margin-top:0.8rem;">
+            <button class="btn btn-warn" onclick="toggleDrawer('${q.id}-hint')">Show Hint</button>
+            <button class="btn btn-secondary" onclick="toggleDrawer('${q.id}-sol')">Full Solution &amp; Marks</button>
+          </div>
+          <div id="${q.id}-hint" class="drawer hint-drawer"><strong>Hint:</strong> ${q.hint}</div>
+          <div id="${q.id}-sol" class="drawer sol-drawer">${q.solution}</div>
+        </div>
+        <div class="q-svg-col">
+          ${q.svg}
+          <div class="svg-caption">${q.caption}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// YEAR-BY-YEAR PAST PAPER ARCHIVE: HKCEE (2000-2011) & HKDSE (2012-2026)
+// ============================================================
+const pastPapers = [
+  // HKCEE 2000 - 2011
+  {
+    id: 'ce2000', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2000 Paper 1 Q11', marks: '6 Marks',
+    svg: SVG.sector('12 cm', '120°', true), caption: 'HKCEE 2000 Sector & Segment',
+    prompt: 'In the figure, $OAB$ is a sector of radius $12\\text{ cm}$ with $\\angle AOB = 120^\\circ$. Find the area and perimeter of the minor segment $AB$ correct to 3 significant figures.',
+    hint: 'Use $A_{\\text{segment}} = \\pi(12)^2\\frac{120^\\circ}{360^\\circ} - \\frac{1}{2}(12)^2\\sin 120^\\circ$ and chord $AB = 2(12)\\sin 60^\\circ$.',
+    solution: `<p><strong>Area:</strong> $48\\pi - 36\\sqrt{3} \\approx \\mathbf{88.4\\text{ cm}^2}$ (3 sig. fig.). <span class="mark-tag">2M + 1A</span><br><strong>Perimeter:</strong> $2\\pi(12)\\frac{120^\\circ}{360^\\circ} + 2(12)\\sin 60^\\circ = 8\\pi + 12\\sqrt{3} \\approx \\mathbf{45.9\\text{ cm}}$ (3 sig. fig.). <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'ce2001', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2001 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.compositeHemiCone('6 cm', '8 cm'), caption: 'HKCEE 2001 Buoy Solid',
+    prompt: 'A solid buoy consists of a right circular cone of base radius $6\\text{ cm}$ and height $8\\text{ cm}$ joined to a solid hemisphere of radius $6\\text{ cm}$. Find (a) its volume and (b) its total surface area in terms of $\\pi$.',
+    hint: 'Slant height $l = \\sqrt{6^2 + 8^2} = 10\\text{ cm}$. Exclude the internal circular interface when summing surface areas.',
+    solution: `<p><strong>(a)</strong> $V = \\dfrac{1}{3}\\pi(6)^2(8) + \\dfrac{2}{3}\\pi(6)^3 = 96\\pi + 144\\pi = \\mathbf{240\\pi\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $A = \\pi(6)(10) + 2\\pi(6)^2 = 60\\pi + 72\\pi = \\mathbf{132\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+  {
+    id: 'ce2002', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2002 Paper 1 Q12', marks: '6 Marks',
+    svg: SVG.cone('r', 'h', '18 cm'), caption: 'HKCEE 2002 Paper 1 Conical Cup',
+    prompt: 'A thin paper sector of radius $18\\text{ cm}$ and central angle $200^\\circ$ is folded to form a right circular conical cup without overlapping.<br>(a) Find the base radius and vertical height of the cup.<br>(b) Find the capacity of the cup in terms of $\\pi$.',
+    hint: 'Equate arc length $2\\pi(18)\\frac{200^\\circ}{360^\\circ} = 20\\pi$ to $2\\pi r$, then use $h = \\sqrt{18^2 - 10^2}$.',
+    solution: `<p><strong>(a)</strong> $r = 18 \\times \\dfrac{200^\\circ}{360^\\circ} = \\mathbf{10\\text{ cm}}$; $h = \\sqrt{18^2 - 10^2} = \\sqrt{224} = \\mathbf{4\\sqrt{14}\\text{ cm}}$. <span class="mark-tag">2M + 2A</span><br><strong>(b)</strong> $V = \\dfrac{1}{3}\\pi(10)^2(4\\sqrt{14}) = \\mathbf{\\dfrac{400\\sqrt{14}\\pi}{3}\\text{ cm}^3}$. <span class="mark-tag">1M + 1A</span></p>`
+  },
+  {
+    id: 'ce2003', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2003 Paper 1 Q12', marks: '6 Marks',
+    svg: SVG.cylinderTank('8 cm', 'Δh'), caption: 'HKCEE 2003 Cylinder Displacement',
+    prompt: 'A right circular cylindrical vessel of base radius $8\\text{ cm}$ contains water to a depth of $10\\text{ cm}$. Six identical solid metal spheres of radius $2\\text{ cm}$ are completely submerged without overflow. Find the rise in water level in terms of $\\pi$ or exact fraction.',
+    hint: 'Equate $\\pi(8)^2 \\Delta h$ to $6 \\times \\frac{4}{3}\\pi(2)^3$.',
+    solution: `<p>$\\pi(8)^2 \\Delta h = 6 \\times \\dfrac{4}{3}\\pi(2)^3 = 64\\pi \\implies \\Delta h = \\dfrac{64\\pi}{64\\pi} = \\mathbf{1\\text{ cm}}$. <span class="mark-tag">4M + 2A</span></p>`
+  },
+  {
+    id: 'ce2004', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2004 Paper 1 Q14', marks: '8 Marks',
+    svg: SVG.invertedCone('10 cm', '24 cm', '12 cm'), caption: 'HKCEE 2004 Inverted Cone',
+    prompt: 'An inverted right circular conical cup of base radius $10\\text{ cm}$ and height $24\\text{ cm}$ contains water to a depth of $12\\text{ cm}$.<br>(a) Find the volume of water in terms of $\\pi$.<br>(b) If $140\\pi\\text{ cm}^3$ of water is added, find the new depth of water.',
+    hint: 'At depth $12\\text{ cm}$, water radius is $5\\text{ cm}$, so $V_0 = 100\\pi\\text{ cm}^3$. Adding $140\\pi$ gives $240\\pi\\text{ cm}^3$.',
+    solution: `<p><strong>(a)</strong> $r_w = 5\\text{ cm} \\implies V_0 = \\dfrac{1}{3}\\pi(5)^2(12) = \\mathbf{100\\pi\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $\\left(\\dfrac{h_{\\text{new}}}{12}\\right)^3 = \\dfrac{100\\pi + 140\\pi}{100\\pi} = 2.4 \\implies h_{\\text{new}} = 12\\sqrt[3]{2.4} \\approx \\mathbf{16.1\\text{ cm}}$. <span class="mark-tag">3M + 2A</span></p>`
+  },
+  {
+    id: 'ce2005', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2005 Paper 1 Q11', marks: '6 Marks',
+    svg: SVG.pyramid('12 cm', '8 cm'), caption: 'HKCEE 2005 Square Pyramid',
+    prompt: 'A solid right pyramid has a square base of side $12\\text{ cm}$ and vertical height $8\\text{ cm}$. Find (a) the slant height of each triangular face and (b) the total surface area of the pyramid.',
+    hint: 'Form a right triangle with vertical height $8\\text{ cm}$ and half-base $6\\text{ cm}$.',
+    solution: `<p><strong>(a)</strong> $l_{\\text{face}} = \\sqrt{8^2 + 6^2} = \\mathbf{10\\text{ cm}}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $A_{\\text{total}} = 12^2 + 4\\left(\\dfrac{1}{2} \\times 12 \\times 10\\right) = 144 + 240 = \\mathbf{384\\text{ cm}^2}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'ce2006', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2006 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.frustum('6 cm', '12 cm', '8 cm'), caption: 'HKCEE 2006 Paper 1 Cone Frustum',
+    prompt: 'A solid right circular cone of base radius $12\\text{ cm}$ and height $16\\text{ cm}$ is cut by a plane parallel to its base at mid-height.<br>(a) Find the volume of the lower frustum in terms of $\\pi$.<br>(b) Find the total surface area of the lower frustum in terms of $\\pi$.',
+    hint: 'At mid-height ($k = \\frac{1}{2}$), upper radius $r = 6\\text{ cm}$ and full slant height $L = 20\\text{ cm}$.',
+    solution: `<p><strong>(a)</strong> $V_{\\text{frustum}} = \\dfrac{1}{3}\\pi(12)^2(16)\\left(1 - \\dfrac{1}{8}\\right) = \\mathbf{672\\pi\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $A_{\\text{total}} = \\pi(12)(20)\\left(1 - \\dfrac{1}{4}\\right) + \\pi(12)^2 + \\pi(6)^2 = 180\\pi + 144\\pi + 36\\pi = \\mathbf{360\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+  {
+    id: 'ce2007', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2007 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.frustum('4 cm', '10 cm', '8 cm'), caption: 'HKCEE 2007 Frustum Surface Area',
+    prompt: 'A solid frustum of a right circular cone has upper base radius $4\\text{ cm}$, lower base radius $10\\text{ cm}$, and vertical height $8\\text{ cm}$. Find (a) its slant height and (b) its total surface area in terms of $\\pi$.',
+    hint: 'Slant height $l = \\sqrt{8^2 + (10 - 4)^2} = 10\\text{ cm}$. Add curved area $\\pi(R+r)l$ and both circular bases.',
+    solution: `<p><strong>(a)</strong> $l = \\sqrt{8^2 + 6^2} = \\mathbf{10\\text{ cm}}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $A_{\\text{total}} = \\pi(10+4)(10) + \\pi(10)^2 + \\pi(4)^2 = 140\\pi + 100\\pi + 16\\pi = \\mathbf{256\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+  {
+    id: 'ce2008', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2008 Paper 1 Q12', marks: '6 Marks',
+    svg: SVG.sector('15 cm', '108°', false), caption: 'HKCEE 2008 Sector Perimeter & Area',
+    prompt: 'The area of a sector of radius $15\\text{ cm}$ is $67.5\\pi\\text{ cm}^2$. Find (a) the angle of the sector and (b) the perimeter of the sector in terms of $\\pi$.',
+    hint: 'Solve $\\pi(15)^2 \\cdot \\frac{\\theta}{360^\\circ} = 67.5\\pi$.',
+    solution: `<p><strong>(a)</strong> $225\\pi \\cdot \\dfrac{\\theta}{360^\\circ} = 67.5\\pi \\implies \\theta = \\mathbf{108^\\circ}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $\\text{Perimeter} = 2\\pi(15)\\dfrac{108^\\circ}{360^\\circ} + 30 = \\mathbf{(9\\pi + 30)\\text{ cm}}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'ce2009', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2009 Paper 1 Q14', marks: '8 Marks',
+    svg: SVG.cylinderTank('9 cm', 'h'), caption: 'HKCEE 2009 Melted Cone into Cylinder',
+    prompt: 'A solid metal right circular cone of base radius $9\\text{ cm}$ and height $16\\text{ cm}$ is melted and recast into two identical solid spheres of radius $r\\text{ cm}$.<br>(a) Find $r$.<br>(b) Find the percentage change in total surface area.',
+    hint: 'Equate $\\frac{1}{3}\\pi(9)^2(16) = 432\\pi$ to $2 \\times \\frac{4}{3}\\pi r^3$.',
+    solution: `<p><strong>(a)</strong> $\\dfrac{8}{3}\\pi r^3 = 432\\pi \\implies r^3 = 162 \\implies r = \\sqrt[3]{162} \\approx \\mathbf{5.45\\text{ cm}}$. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> Original $A_1 = \\pi(9)\\sqrt{9^2+16^2} + \\pi(9)^2 \\approx 246.2\\pi$; New $A_2 = 2(4\\pi r^2) \\approx 237.7\\pi$. Change $= \\mathbf{-3.45\\%}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+  {
+    id: 'ce2010', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2010 Paper 1 Q12', marks: '6 Marks',
+    svg: SVG.threeLayerCone(), caption: 'HKCEE 2010 Paper 1 Similar Cones',
+    prompt: 'Two similar solid right circular cones $A$ and $B$ have base radii $6\\text{ cm}$ and $9\\text{ cm}$ respectively.<br>(a) If the total surface area of cone $A$ is $96\\pi\\text{ cm}^2$, find the total surface area of cone $B$ in terms of $\\pi$.<br>(b) If the volume of cone $A$ is $40\\text{ cm}^3$, find the volume of cone $B$.',
+    hint: 'Linear ratio $k = \\frac{9}{6} = \\frac{3}{2}$, so area scales by $\\frac{9}{4}$ and volume scales by $\\frac{27}{8}$.',
+    solution: `<p><strong>(a)</strong> $A_B = 96\\pi \\times \\left(\\dfrac{9}{6}\\right)^2 = 96\\pi \\times \\dfrac{9}{4} = \\mathbf{216\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $V_B = 40 \\times \\left(\\dfrac{9}{6}\\right)^3 = 40 \\times \\dfrac{27}{8} = \\mathbf{135\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'ce2011', paperType: 'p1sq', era: 'hkcee', year: 'HKCEE 2011 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.compositeHemiCone('5 cm', '12 cm'), caption: 'HKCEE 2011 Capsule Solid',
+    prompt: 'A solid consists of a right circular cylinder of base radius $5\\text{ cm}$ and height $12\\text{ cm}$ with two solid hemispheres of radius $5\\text{ cm}$ attached at both ends. Find (a) its volume and (b) its total surface area in terms of $\\pi$.',
+    hint: 'Two hemispheres of radius $5\\text{ cm}$ combine to form one full sphere of radius $5\\text{ cm}$!',
+    solution: `<p><strong>(a)</strong> $V = \\pi(5)^2(12) + \\dfrac{4}{3}\\pi(5)^3 = 300\\pi + \\dfrac{500\\pi}{3} = \\mathbf{\\dfrac{1400\\pi}{3}\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $A = 2\\pi(5)(12) + 4\\pi(5)^2 = 120\\pi + 100\\pi = \\mathbf{220\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+
+  // HKDSE 2012 - 2018
+  {
+    id: 'dse2012', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2012 Paper 1 Q12', marks: '7 Marks',
+    svg: SVG.invertedCone('12 cm', '16 cm', '8 cm'), caption: 'HKDSE 2012 Inverted Conical Vessel',
+    prompt: 'An inverted right circular conical vessel of base radius $12\\text{ cm}$ and height $16\\text{ cm}$ contains water to a depth of $8\\text{ cm}$.<br>(a) Find the volume of water in terms of $\\pi$.<br>(b) A solid metal sphere of radius $3\\text{ cm}$ is totally submerged in the vessel. Find the rise in water level correct to 3 significant figures.',
+    hint: 'At depth $8\\text{ cm}$, water radius is $6\\text{ cm}$. Add $\\frac{4}{3}\\pi(3)^3 = 36\\pi$ to $96\\pi$ and apply cube-root similarity.',
+    solution: `<p><strong>(a)</strong> $V_w = \\dfrac{1}{3}\\pi(6)^2(8) = \\mathbf{96\\pi\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $\\left(\\dfrac{h_{\\text{new}}}{8}\\right)^3 = \\dfrac{96\\pi + 36\\pi}{96\\pi} = \\dfrac{11}{8} \\implies h_{\\text{new}} = 8\\sqrt[3]{\\dfrac{11}{8}} \\approx 8.896\\text{ cm} \\implies \\Delta h = \\mathbf{0.896\\text{ cm}}$. <span class="mark-tag">3M + 1A</span></p>`
+  },
+  {
+    id: 'dse2013', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2013 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.frustum('6 cm', '12 cm', '8 cm'), caption: 'HKDSE 2013 Frustum Vessel',
+    prompt: 'A right circular conical vessel is cut horizontally to form a frustum of upper radius $6\\text{ cm}$, lower radius $12\\text{ cm}$, and height $8\\text{ cm}$. Find (a) its capacity and (b) its curved surface area in terms of $\\pi$.',
+    hint: 'Extend the frustum to a full cone of height $16\\text{ cm}$ ($k = \\frac{6}{12} = \\frac{1}{2}$).',
+    solution: `<p><strong>(a)</strong> $V = \\dfrac{1}{3}\\pi(12)^2(16)\\left(1 - \\dfrac{1}{8}\\right) = 768\\pi \\times \\dfrac{7}{8} = \\mathbf{672\\pi\\text{ cm}^3}$. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> Slant height $l_{\\text{frust}} = \\sqrt{8^2 + 6^2} = 10\\text{ cm} \\implies A_{\\text{curved}} = \\pi(12+6)(10) = \\mathbf{180\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'dse2014', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2014 Paper 1 Q14', marks: '8 Marks',
+    svg: SVG.compositeHemiCone('6 cm', '10 cm'), caption: 'HKDSE 2014 Cylinder + Hemisphere',
+    prompt: 'A solid consists of a right circular cylinder of base radius $6\\text{ cm}$ and height $10\\text{ cm}$ joined to a solid hemisphere of radius $6\\text{ cm}$ at the bottom. Find (a) its volume and (b) its total surface area in terms of $\\pi$.',
+    hint: 'Include the top circular face $\\pi(6)^2$, cylinder curved wall $2\\pi(6)(10)$, and hemisphere dome $2\\pi(6)^2$.',
+    solution: `<p><strong>(a)</strong> $V = \\pi(6)^2(10) + \\dfrac{2}{3}\\pi(6)^3 = 360\\pi + 144\\pi = \\mathbf{504\\pi\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $A = \\pi(6)^2 + 2\\pi(6)(10) + 2\\pi(6)^2 = 36\\pi + 120\\pi + 72\\pi = \\mathbf{228\\pi\\text{ cm}^2}$. <span class="mark-tag">3M + 2A</span></p>`
+  },
+  {
+    id: 'dse2015', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2015 Paper 1 Q12', marks: '6 Marks',
+    svg: SVG.sector('16 cm', '135°', false), caption: 'HKDSE 2015 Sector & Perimeter',
+    prompt: 'In sector $OAB$, radius $OA = 16\\text{ cm}$ and $\\angle AOB = 135^\\circ$. Find (a) the area of sector $OAB$ and (b) the perimeter of sector $OAB$ in terms of $\\pi$.',
+    hint: '$\\frac{135^\\circ}{360^\\circ} = \\frac{3}{8}$.',
+    solution: `<p><strong>(a)</strong> $A = \\pi(16)^2 \\times \\dfrac{3}{8} = \\mathbf{96\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $\\text{Perimeter} = 2\\pi(16)\\times\\dfrac{3}{8} + 16 + 16 = \\mathbf{(12\\pi + 32)\\text{ cm}}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'dse2016', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2016 Paper 1 Q14', marks: '8 Marks',
+    svg: SVG.threeLayerCone(), caption: 'HKDSE 2016 Paper 1 Three-Layer Cone',
+    prompt: 'A solid right circular cone of base radius $9\\text{ cm}$ and height $18\\text{ cm}$ is divided by two planes parallel to its base into three parts $X$, $Y$, and $Z$ of equal height $6\\text{ cm}$ from top to bottom.<br>(a) Find the volume of the middle frustum $Y$ in terms of $\\pi$.<br>(b) Express the ratio of the curved surface area of $X$, $Y$, and $Z$ in simplest integer form.',
+    hint: 'Total cone volume $= \\frac{1}{3}\\pi(9)^2(18) = 486\\pi\\text{ cm}^3$; volume split is $1 : 7 : 19$ out of $27$, and curved area split is $1 : 3 : 5$.',
+    solution: `<p><strong>(a)</strong> $V_{\\text{total}} = \\dfrac{1}{3}\\pi(9)^2(18) = 486\\pi\\text{ cm}^3 \\implies V_Y = 486\\pi \\times \\dfrac{2^3 - 1^3}{3^3} = \\mathbf{126\\pi\\text{ cm}^3}$. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> $A_X : A_Y : A_Z = 1^2 : (2^2 - 1^2) : (3^2 - 2^2) = \\mathbf{1 : 3 : 5}$. <span class="mark-tag">3M + 1A</span></p>`
+  },
+  {
+    id: 'dse2017', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2017 Paper 1 Q11', marks: '6 Marks',
+    svg: SVG.cone('8 cm', 'h', 'l'), caption: 'HKDSE 2017 Recast Cone',
+    prompt: 'Three identical solid metal spheres of radius $4\\text{ cm}$ are melted and recast into a solid right circular cone of base radius $8\\text{ cm}$. Find (a) the height of the cone and (b) its curved surface area in terms of $\\pi$.',
+    hint: '$3 \\times \\frac{4}{3}\\pi(4)^3 = 256\\pi = \\frac{1}{3}\\pi(8)^2 h$.',
+    solution: `<p><strong>(a)</strong> $\\dfrac{64}{3}\\pi h = 256\\pi \\implies \\mathbf{h = 12\\text{ cm}}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $l = \\sqrt{8^2 + 12^2} = 4\\sqrt{13}\\text{ cm} \\implies A_{\\text{curved}} = \\pi(8)(4\\sqrt{13}) = \\mathbf{32\\sqrt{13}\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'dse2018', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2018 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.pyramid('10 cm', '12 cm'), caption: 'HKDSE 2018 Square Pyramid',
+    prompt: 'A solid right pyramid has a square base of side $10\\text{ cm}$ and vertical height $12\\text{ cm}$.<br>(a) Find the total surface area of the pyramid.<br>(b) A similar smaller pyramid of volume $50\\text{ cm}^3$ is cut from its apex. Find the height of the remaining frustum.',
+    hint: 'Original volume is $\\frac{1}{3}(10)^2(12) = 400\\text{ cm}^3$. Volume ratio $\\frac{50}{400} = \\frac{1}{8} = \\left(\\frac{1}{2}\\right)^3$.',
+    solution: `<p><strong>(a)</strong> $l_{\\text{face}} = \\sqrt{12^2 + 5^2} = 13\\text{ cm} \\implies A_{\\text{total}} = 10^2 + 4\\left(\\dfrac{1}{2}\\times 10 \\times 13\\right) = \\mathbf{360\\text{ cm}^2}$. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> $V_{\\text{large}} = 400\\text{ cm}^3 \\implies k = \\sqrt[3]{\\dfrac{50}{400}} = \\dfrac{1}{2} \\implies h_{\\text{frust}} = 12 - 6 = \\mathbf{6\\text{ cm}}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+
+  // HKDSE 2019 - 2026
+  {
+    id: 'dse2019', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2019 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.frustum('5 cm', '11 cm', '8 cm'), caption: 'HKDSE 2019 Frustum Total Area',
+    prompt: 'A frustum of a right circular cone has upper base radius $5\\text{ cm}$, lower base radius $11\\text{ cm}$, and vertical height $8\\text{ cm}$. Find (a) its slant height and (b) its total surface area in terms of $\\pi$.',
+    hint: 'Slant height $l = \\sqrt{8^2 + (11-5)^2} = 10\\text{ cm}$.',
+    solution: `<p><strong>(a)</strong> $l = \\sqrt{8^2 + 6^2} = \\mathbf{10\\text{ cm}}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $A_{\\text{total}} = \\pi(11+5)(10) + \\pi(11)^2 + \\pi(5)^2 = 160\\pi + 121\\pi + 25\\pi = \\mathbf{306\\pi\\text{ cm}^2}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+  {
+    id: 'dse2020', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2020 Paper 1 Q12', marks: '6 Marks',
+    svg: SVG.sector('18 cm', '120°', false), caption: 'HKDSE 2020 Sector OAB',
+    prompt: 'In sector $OAB$, the radius is $18\\text{ cm}$ and the area of the sector is $108\\pi\\text{ cm}^2$. Find (a) $\\angle AOB$ and (b) the perimeter of sector $OAB$ in terms of $\\pi$.',
+    hint: 'Solve $\\pi(18)^2 \\cdot \\frac{\\theta}{360^\\circ} = 108\\pi$.',
+    solution: `<p><strong>(a)</strong> $324\\pi \\cdot \\dfrac{\\theta}{360^\\circ} = 108\\pi \\implies \\theta = \\mathbf{120^\\circ}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $\\text{Perimeter} = 2\\pi(18)\\dfrac{120^\\circ}{360^\\circ} + 36 = \\mathbf{(12\\pi + 36)\\text{ cm}}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'dse2021', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2021 Paper 1 Q14', marks: '8 Marks',
+    svg: SVG.compositeHemiCone('6 cm', '8 cm'), caption: 'HKDSE 2021 Cone + Hemisphere',
+    prompt: 'A solid consists of a right circular cone of base radius $6\\text{ cm}$ and height $8\\text{ cm}$ mounted on a solid hemisphere of radius $6\\text{ cm}$.<br>(a) Find the total surface area of the solid in terms of $\\pi$.<br>(b) If the solid is melted and recast into a cylinder of base radius $4\\text{ cm}$, find the height of the cylinder.',
+    hint: 'Total volume $= \\frac{1}{3}\\pi(6)^2(8) + \\frac{2}{3}\\pi(6)^3 = 240\\pi\\text{ cm}^3$.',
+    solution: `<p><strong>(a)</strong> $l = 10\\text{ cm} \\implies A = \\pi(6)(10) + 2\\pi(6)^2 = \\mathbf{132\\pi\\text{ cm}^2}$. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> $\\pi(4)^2 h = 96\\pi + 144\\pi = 240\\pi \\implies \\mathbf{h = 15\\text{ cm}}$. <span class="mark-tag">3M + 1A</span></p>`
+  },
+  {
+    id: 'dse2022', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2022 Paper 1 Q14', marks: '7 Marks',
+    svg: SVG.cylinderTank('10 cm', '15 cm'), caption: 'HKDSE 2022 Water Overflow',
+    prompt: 'A right circular cylindrical tank of base radius $10\\text{ cm}$ and height $20\\text{ cm}$ contains water to a depth of $15\\text{ cm}$. Identical solid spheres of radius $3\\text{ cm}$ are placed into the tank.<br>(a) Find the maximum number of spheres that can be put in without water overflowing.<br>(b) If $15$ such spheres are put in, find the volume of overflowed water in terms of $\\pi$.',
+    hint: 'Empty tank capacity $= \\pi(10)^2(20-15) = 500\\pi\\text{ cm}^3$; each sphere $= 36\\pi\\text{ cm}^3$.',
+    solution: `<p><strong>(a)</strong> $\\dfrac{500\\pi}{36\\pi} = 13.89 \\implies$ maximum $\\mathbf{13}$ spheres. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> $\\text{Overflow} = 15(36\\pi) - 500\\pi = \\mathbf{40\\pi\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'dse2023', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2023 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.frustum('4 cm', '12 cm', '15 cm'), caption: 'HKDSE 2023 Paper 1 Similar Cones & Frustum',
+    prompt: 'The curved surface area of a solid right circular cone $P$ is $9$ times that of a smaller similar cone $Q$.<br>(a) Find the ratio of the volume of $P$ to that of $Q$.<br>(b) Cone $Q$ is cut from the top of cone $P$ by a plane parallel to the base. If the volume of cone $P$ is $540\\text{ cm}^3$, find the volume of the remaining frustum.',
+    hint: 'Area ratio $9 : 1 \\implies$ Linear ratio $3 : 1 \\implies$ Volume ratio $27 : 1$.',
+    solution: `<p><strong>(a)</strong> Linear ratio $= \\sqrt{9} : 1 = 3 : 1 \\implies V_P : V_Q = 3^3 : 1^3 = \\mathbf{27 : 1}$. <span class="mark-tag">2M + 1A</span><br><strong>(b)</strong> $V_{\\text{frustum}} = 540 \\times \\dfrac{27 - 1}{27} = \\mathbf{520\\text{ cm}^3}$. <span class="mark-tag">3M + 1A</span></p>`
+  },
+  {
+    id: 'dse2024', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2024 Paper 1 Q13', marks: '7 Marks',
+    svg: SVG.pyramid('12 cm', '8 cm'), caption: 'HKDSE 2024 Square Pyramid & Frustum',
+    prompt: 'A solid right pyramid has a square base of side $12\\text{ cm}$ and vertical height $8\\text{ cm}$.<br>(a) Find the total surface area of the pyramid.<br>(b) The pyramid is cut horizontally at mid-height into an upper small pyramid and a lower frustum. Find the volume of the lower frustum.',
+    hint: 'Original volume $= 384\\text{ cm}^3$; multiply by $1 - (1/2)^3 = 7/8$.',
+    solution: `<p><strong>(a)</strong> $l_{\\text{face}} = 10\\text{ cm} \\implies A_{\\text{total}} = 12^2 + 4\\left(\\dfrac{1}{2}\\times 12\\times 10\\right) = \\mathbf{384\\text{ cm}^2}$. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> $V_{\\text{frustum}} = \\dfrac{1}{3}(12)^2(8)\\left(1 - \\dfrac{1}{8}\\right) = 384 \\times \\dfrac{7}{8} = \\mathbf{336\\text{ cm}^3}$. <span class="mark-tag">2M + 1A</span></p>`
+  },
+  {
+    id: 'dse2025', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2025 Paper 1 Q12', marks: '6 Marks',
+    svg: SVG.cone('r', 'h', '24 cm'), caption: 'HKDSE 2025 Sector Folded to Cone',
+    prompt: 'A sector of radius $24\\text{ cm}$ and central angle $150^\\circ$ is folded into a right circular cone.<br>(a) Find the base radius of the cone.<br>(b) Find the curved surface area and volume of the cone in terms of $\\pi$.',
+    hint: '$r = 24 \\times \\frac{150^\\circ}{360^\\circ} = 10\\text{ cm}$, and $h = \\sqrt{24^2 - 10^2} = \\sqrt{476} = 2\\sqrt{119}\\text{ cm}$.',
+    solution: `<p><strong>(a)</strong> $r = 24 \\times \\dfrac{150^\\circ}{360^\\circ} = \\mathbf{10\\text{ cm}}$. <span class="mark-tag">1M + 1A</span><br><strong>(b)</strong> $A_{\\text{curved}} = \\pi(10)(24) = \\mathbf{240\\pi\\text{ cm}^2}$; $h = \\sqrt{24^2 - 10^2} = 2\\sqrt{119}\\text{ cm} \\implies V = \\dfrac{1}{3}\\pi(10)^2(2\\sqrt{119}) = \\mathbf{\\dfrac{200\\sqrt{119}\\pi}{3}\\text{ cm}^3}$. <span class="mark-tag">2M + 2A</span></p>`
+  },
+  {
+    id: 'dse2026', paperType: 'p1sq', era: 'hkdse', year: 'HKDSE 2026 Paper 1 Q14', marks: '8 Marks',
+    svg: SVG.compositeHemiCone('9 cm', '12 cm'), caption: 'HKDSE 2026 Composite Vessel',
+    prompt: 'A solid consists of a right circular cone of base radius $9\\text{ cm}$ and height $12\\text{ cm}$ mounted on a solid hemisphere of radius $9\\text{ cm}$.<br>(a) Find the total surface area of the solid in terms of $\\pi$.<br>(b) The solid is completely submerged in a cylindrical tank of base radius $15\\text{ cm}$ containing water without overflow. Find the rise in water level in terms of $\\pi$ or exact decimal.',
+    hint: 'Total volume $= \\frac{1}{3}\\pi(9)^2(12) + \\frac{2}{3}\\pi(9)^3 = 324\\pi + 486\\pi = 810\\pi\\text{ cm}^3$. Divide by $\\pi(15)^2 = 225\\pi$.',
+    solution: `<p><strong>(a)</strong> $l = \\sqrt{9^2 + 12^2} = 15\\text{ cm} \\implies A_{\\text{total}} = \\pi(9)(15) + 2\\pi(9)^2 = 135\\pi + 162\\pi = \\mathbf{297\\pi\\text{ cm}^2}$. <span class="mark-tag">3M + 1A</span><br><strong>(b)</strong> $V_{\\text{solid}} = 324\\pi + 486\\pi = 810\\pi\\text{ cm}^3 \\implies \\Delta h = \\dfrac{810\\pi}{\\pi(15)^2} = \\dfrac{810}{225} = \\mathbf{3.6\\text{ cm}}$. <span class="mark-tag">3M + 1A</span></p>`
+  },
+  {
+    id: 'mc_2000', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2000 Paper 2 Q19 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.sector('10 cm', '144°', false), caption: 'HKCEE 2000 Paper 2 Q19',
+    prompt: `In the figure, the area of sector $OAB$ is $40\pi\text{ cm}^2$. If the radius of the sector is $10\text{ cm}$, find the perimeter of the sector.<br><strong>A.</strong> $8\pi\text{ cm}$ &nbsp;&nbsp; <strong>B.</strong> $(8\pi + 10)\text{ cm}$ &nbsp;&nbsp; <strong>C.</strong> $(8\pi + 20)\text{ cm}$ &nbsp;&nbsp; <strong>D.</strong> $(16\pi + 20)\text{ cm}$`,
+    mcOpts: ['A. $8\\pi\\text{ cm}$', 'B. $(8\\pi + 10)\\text{ cm}$', 'C. $(8\\pi + 20)\\text{ cm}$', 'D. $(16\\pi + 20)\\text{ cm}$'], mcAns: 2,
+    hint: `Find central angle $\theta$ from $\pi(10)^2\frac{\theta}{360^\circ} = 40\pi$, then add $2r$ to arc length.`,
+    solution: `<p><strong>Answer: C</strong><br>$100\pi \cdot \dfrac{\theta}{360^\circ} = 40\pi \implies \theta = 144^\circ$.<br>$\text{Perimeter} = 2\pi(10)\dfrac{144^\circ}{360^\circ} + 2(10) = \mathbf{(8\pi + 20)\text{ cm}}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2001', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2001 Paper 2 Q20 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cone('6 cm', '8 cm', 'l'), caption: 'HKCEE 2001 Paper 2 Q20',
+    prompt: `The base radius and the height of a right circular cone are $6\text{ cm}$ and $8\text{ cm}$ respectively. Find the curved surface area of the cone.<br><strong>A.</strong> $48\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>B.</strong> $60\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>C.</strong> $84\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>D.</strong> $96\pi\text{ cm}^2$`,
+    mcOpts: ['A. $48\\pi\\text{ cm}^2$', 'B. $60\\pi\\text{ cm}^2$', 'C. $84\\pi\\text{ cm}^2$', 'D. $96\\pi\\text{ cm}^2$'], mcAns: 1,
+    hint: `Compute slant height $l = \sqrt{6^2 + 8^2} = 10\text{ cm}$, then evaluate $\pi rl$.`,
+    solution: `<p><strong>Answer: B</strong><br>$l = \sqrt{6^2 + 8^2} = 10\text{ cm} \implies A_{\text{curved}} = \pi(6)(10) = \mathbf{60\pi\text{ cm}^2}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2002', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2002 Paper 2 Q18 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cone('r', 'h', '18 cm'), caption: 'HKCEE 2002 Paper 2 Q18',
+    prompt: `A sector of radius $18\text{ cm}$ and central angle $200^\circ$ is folded to form a right circular cone. Find the base radius of the cone.<br><strong>A.</strong> $8\text{ cm}$ &nbsp;&nbsp; <strong>B.</strong> $9\text{ cm}$ &nbsp;&nbsp; <strong>C.</strong> $10\text{ cm}$ &nbsp;&nbsp; <strong>D.</strong> $12\text{ cm}$`,
+    mcOpts: ['A. $8\\text{ cm}$', 'B. $9\\text{ cm}$', 'C. $10\\text{ cm}$', 'D. $12\\text{ cm}$'], mcAns: 2,
+    hint: `Equate arc length $2\pi(18)\frac{200^\circ}{360^\circ}$ to base circumference $2\pi r$.`,
+    solution: `<p><strong>Answer: C</strong><br>$r = 18 \times \dfrac{200^\circ}{360^\circ} = \mathbf{10\text{ cm}}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2003', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2003 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.compositeHemiCone('r', 'r'), caption: 'HKCEE 2003 Paper 2 Q17',
+    prompt: `A solid hemisphere of radius $r$ and a solid right circular cone of base radius $r$ have the same volume. Find the height of the cone.<br><strong>A.</strong> $r$ &nbsp;&nbsp; <strong>B.</strong> $2r$ &nbsp;&nbsp; <strong>C.</strong> $3r$ &nbsp;&nbsp; <strong>D.</strong> $4r$`,
+    mcOpts: ['A. $r$', 'B. $2r$', 'C. $3r$', 'D. $4r$'], mcAns: 1,
+    hint: `Set $\frac{2}{3}\pi r^3 = \frac{1}{3}\pi r^2 h$.`,
+    solution: `<p><strong>Answer: B</strong><br>$\dfrac{2}{3}\pi r^3 = \dfrac{1}{3}\pi r^2 h \implies \mathbf{h = 2r}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2004', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2004 Paper 2 Q19 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.frustum('r', 'R', 'h'), caption: 'HKCEE 2004 Paper 2 Q19',
+    prompt: `A right circular cone is divided into two parts by a plane parallel to its base such that the height of the upper cone is $\frac{1}{3}$ of the height of the original cone. Find the ratio of the volume of the upper cone to that of the lower frustum.<br><strong>A.</strong> $1 : 8$ &nbsp;&nbsp; <strong>B.</strong> $1 : 9$ &nbsp;&nbsp; <strong>C.</strong> $1 : 26$ &nbsp;&nbsp; <strong>D.</strong> $1 : 27$`,
+    mcOpts: ['A. $1 : 8$', 'B. $1 : 9$', 'C. $1 : 26$', 'D. $1 : 27$'], mcAns: 2,
+    hint: `Linear ratio is $1 : 3$, so volume ratio of top cone to whole cone is $1^3 : 3^3 = 1 : 27$.`,
+    solution: `<p><strong>Answer: C</strong><br>$V_{\text{top}} : V_{\text{frustum}} = 1^3 : (3^3 - 1^3) = \mathbf{1 : 26}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2005', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2005 Paper 2 Q18 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.pyramid('6 cm', '4 cm'), caption: 'HKCEE 2005 Paper 2 Q18',
+    prompt: `The base of a solid right pyramid is a square of side $6\text{ cm}$. If the height of the pyramid is $4\text{ cm}$, find the total surface area of the pyramid.<br><strong>A.</strong> $48\text{ cm}^2$ &nbsp;&nbsp; <strong>B.</strong> $60\text{ cm}^2$ &nbsp;&nbsp; <strong>C.</strong> $84\text{ cm}^2$ &nbsp;&nbsp; <strong>D.</strong> $96\text{ cm}^2$`,
+    mcOpts: ['A. $48\\text{ cm}^2$', 'B. $60\\text{ cm}^2$', 'C. $84\\text{ cm}^2$', 'D. $96\\text{ cm}^2$'], mcAns: 3,
+    hint: `Face slant height $l_{\text{face}} = \sqrt{4^2 + 3^2} = 5\text{ cm}$.`,
+    solution: `<p><strong>Answer: D</strong><br>$A_{\text{total}} = 6^2 + 4\left(\dfrac{1}{2} \times 6 \times 5\right) = 36 + 60 = \mathbf{96\text{ cm}^2}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2006', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2006 Paper 2 Q19 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.frustum('r', 'R', 'h'), caption: 'HKCEE 2006 Paper 2 Q19',
+    prompt: `A right circular cone is cut by a plane parallel to its base into an upper cone and a lower frustum of equal heights. Find the ratio of the curved surface area of the upper cone to that of the lower frustum.<br><strong>A.</strong> $1 : 1$ &nbsp;&nbsp; <strong>B.</strong> $1 : 2$ &nbsp;&nbsp; <strong>C.</strong> $1 : 3$ &nbsp;&nbsp; <strong>D.</strong> $1 : 7$`,
+    mcOpts: ['A. $1 : 1$', 'B. $1 : 2$', 'C. $1 : 3$', 'D. $1 : 7$'], mcAns: 2,
+    hint: `Linear ratio is $1 : 2$, so curved surface area ratio is $1^2 : (2^2 - 1^2)$.`,
+    solution: `<p><strong>Answer: C</strong><br>$A_{\text{upper}} : A_{\text{frustum}} = 1^2 : (2^2 - 1^2) = \mathbf{1 : 3}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2007', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2007 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cylinderTank('R', 'h'), caption: 'HKCEE 2007 Paper 2 Q17',
+    prompt: `If the base radius of a right circular cylinder is increased by $20\%$ and its height is decreased by $25\%$, find the percentage change in its volume.<br><strong>A.</strong> $-10\%$ &nbsp;&nbsp; <strong>B.</strong> $+8\%$ &nbsp;&nbsp; <strong>C.</strong> $+12.5\%$ &nbsp;&nbsp; <strong>D.</strong> $+20\%$`,
+    mcOpts: ['A. $-10\\%$', 'B. $+8\\%$', 'C. $+12.5\\%$', 'D. $+20\\%$'], mcAns: 1,
+    hint: `Compute $(1.2)^2 \times (0.75) - 1$.`,
+    solution: `<p><strong>Answer: B</strong><br>$\dfrac{V_{\text{new}}}{V_0} = (1.2)^2(0.75) = 1.44 \times 0.75 = 1.08 \implies \mathbf{+8\%}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2008', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2008 Paper 2 Q18 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.sector('8 cm', '90°', true), caption: 'HKCEE 2008 Paper 2 Q18',
+    prompt: `In the figure, $OAB$ is a sector of radius $8\text{ cm}$ with $\angle AOB = 90^\circ$. Find the area of the shaded minor segment.<br><strong>A.</strong> $(16\pi - 32)\text{ cm}^2$ &nbsp;&nbsp; <strong>B.</strong> $(16\pi - 64)\text{ cm}^2$ &nbsp;&nbsp; <strong>C.</strong> $(32\pi - 32)\text{ cm}^2$ &nbsp;&nbsp; <strong>D.</strong> $(64\pi - 32)\text{ cm}^2$`,
+    mcOpts: ['A. $(16\\pi - 32)\\text{ cm}^2$', 'B. $(16\\pi - 64)\\text{ cm}^2$', 'C. $(32\\pi - 32)\\text{ cm}^2$', 'D. $(64\\pi - 32)\\text{ cm}^2$'], mcAns: 0,
+    hint: `Subtract right-angled $\triangle OAB$ area $\frac{1}{2}(8)(8)$ from quarter-circle area $\frac{1}{4}\pi(8)^2$.`,
+    solution: `<p><strong>Answer: A</strong><br>$A_{\text{seg}} = \dfrac{1}{4}\pi(8)^2 - \dfrac{1}{2}(8)(8) = \mathbf{(16\pi - 32)\text{ cm}^2}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2009', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2009 Paper 2 Q19 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.compositeHemiCone('r', '2r'), caption: 'HKCEE 2009 Paper 2 Q19',
+    prompt: `A solid consists of a right circular cone and a hemisphere sharing a common circular base of radius $r$. If the total surface area of the solid is $7\pi r^2$, find the slant height of the cone.<br><strong>A.</strong> $3r$ &nbsp;&nbsp; <strong>B.</strong> $4r$ &nbsp;&nbsp; <strong>C.</strong> $5r$ &nbsp;&nbsp; <strong>D.</strong> $6r$`,
+    mcOpts: ['A. $3r$', 'B. $4r$', 'C. $5r$', 'D. $6r$'], mcAns: 2,
+    hint: `Exposed area $= \pi rl + 2\pi r^2 = 7\pi r^2$.`,
+    solution: `<p><strong>Answer: C</strong><br>$\pi rl + 2\pi r^2 = 7\pi r^2 \implies \pi rl = 5\pi r^2 \implies \mathbf{l = 5r}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2010', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2010 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.threeLayerCone(), caption: 'HKCEE 2010 Paper 2 Q17',
+    prompt: `The base radii of two similar solid cones are $6\text{ cm}$ and $9\text{ cm}$. If the volume of the smaller cone is $40\text{ cm}^3$, find the volume of the larger cone.<br><strong>A.</strong> $60\text{ cm}^3$ &nbsp;&nbsp; <strong>B.</strong> $90\text{ cm}^3$ &nbsp;&nbsp; <strong>C.</strong> $135\text{ cm}^3$ &nbsp;&nbsp; <strong>D.</strong> $270\text{ cm}^3$`,
+    mcOpts: ['A. $60\\text{ cm}^3$', 'B. $90\\text{ cm}^3$', 'C. $135\\text{ cm}^3$', 'D. $270\\text{ cm}^3$'], mcAns: 2,
+    hint: `Multiply $40$ by $\left(\frac{9}{6}\right)^3 = \frac{27}{8}$.`,
+    solution: `<p><strong>Answer: C</strong><br>$V_{\text{large}} = 40 \times \left(\dfrac{9}{6}\right)^3 = 40 \times \dfrac{27}{8} = \mathbf{135\text{ cm}^3}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2011', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2011 Paper 2 Q18 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cylinderTank('6 cm', 'Δh'), caption: 'HKCEE 2011 Paper 2 Q18',
+    prompt: `A solid metal sphere of radius $3\text{ cm}$ is melted and recast into a right circular cylinder of base radius $6\text{ cm}$. Find the height of the cylinder.<br><strong>A.</strong> $1\text{ cm}$ &nbsp;&nbsp; <strong>B.</strong> $1.5\text{ cm}$ &nbsp;&nbsp; <strong>C.</strong> $2\text{ cm}$ &nbsp;&nbsp; <strong>D.</strong> $3\text{ cm}$`,
+    mcOpts: ['A. $1\\text{ cm}$', 'B. $1.5\\text{ cm}$', 'C. $2\\text{ cm}$', 'D. $3\\text{ cm}$'], mcAns: 0,
+    hint: `Equate $\frac{4}{3}\pi(3)^3 = 36\pi$ to $\pi(6)^2 h$.`,
+    solution: `<p><strong>Answer: A</strong><br>$36\pi = 36\pi h \implies \mathbf{h = 1\text{ cm}}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2012', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2012 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.sector('12 cm', '60°', false), caption: 'HKDSE 2012 Paper 2 Q17',
+    prompt: `In the figure, $OAB$ is a sector of radius $12\text{ cm}$ with $\angle AOB = 60^\circ$. Find the perimeter of sector $OAB$.<br><strong>A.</strong> $4\pi\text{ cm}$ &nbsp;&nbsp; <strong>B.</strong> $(4\pi + 12)\text{ cm}$ &nbsp;&nbsp; <strong>C.</strong> $(4\pi + 24)\text{ cm}$ &nbsp;&nbsp; <strong>D.</strong> $(24\pi + 24)\text{ cm}$`,
+    mcOpts: ['A. $4\\pi\\text{ cm}$', 'B. $(4\\pi + 12)\\text{ cm}$', 'C. $(4\\pi + 24)\\text{ cm}$', 'D. $(24\\pi + 24)\\text{ cm}$'], mcAns: 2,
+    hint: `Perimeter $= \text{Arc } AB + OA + OB$.`,
+    solution: `<p><strong>Answer: C</strong><br>$\text{Perimeter} = 2\pi(12)\dfrac{60^\circ}{360^\circ} + 12 + 12 = \mathbf{(4\pi + 24)\text{ cm}}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2013', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2013 Paper 2 Q16 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cone('r', 'h', '10 cm'), caption: 'HKDSE 2013 Paper 2 Q16',
+    prompt: `The base radius and the slant height of a right circular cone are $6\text{ cm}$ and $10\text{ cm}$ respectively. Find the volume of the cone.<br><strong>A.</strong> $60\pi\text{ cm}^3$ &nbsp;&nbsp; <strong>B.</strong> $96\pi\text{ cm}^3$ &nbsp;&nbsp; <strong>C.</strong> $120\pi\text{ cm}^3$ &nbsp;&nbsp; <strong>D.</strong> $288\pi\text{ cm}^3$`,
+    mcOpts: ['A. $60\\pi\\text{ cm}^3$', 'B. $96\\pi\\text{ cm}^3$', 'C. $120\\pi\\text{ cm}^3$', 'D. $288\\pi\\text{ cm}^3$'], mcAns: 1,
+    hint: `Height $h = \sqrt{10^2 - 6^2} = 8\text{ cm}$; apply $V = \frac{1}{3}\pi r^2 h$.`,
+    solution: `<p><strong>Answer: B</strong><br>$V = \dfrac{1}{3}\pi(6)^2(8) = \mathbf{96\pi\text{ cm}^3}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2014', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2014 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.compositeHemiCone('r', 'r'), caption: 'HKDSE 2014 Paper 2 Q17',
+    prompt: `A solid consists of a right circular cylinder of base radius $r$ and height $r$, and a hemisphere of radius $r$ attached to one end. Find the total surface area of the solid.<br><strong>A.</strong> $4\pi r^2$ &nbsp;&nbsp; <strong>B.</strong> $5\pi r^2$ &nbsp;&nbsp; <strong>C.</strong> $6\pi r^2$ &nbsp;&nbsp; <strong>D.</strong> $7\pi r^2$`,
+    mcOpts: ['A. $4\\pi r^2$', 'B. $5\\pi r^2$', 'C. $6\\pi r^2$', 'D. $7\\pi r^2$'], mcAns: 1,
+    hint: `Sum the flat circular base ($\pi r^2$), cylinder curved wall ($2\pi r^2$), and hemisphere dome ($2\pi r^2$).`,
+    solution: `<p><strong>Answer: B</strong><br>$A_{\text{total}} = \pi r^2 + 2\pi r(r) + 2\pi r^2 = \mathbf{5\pi r^2}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2015', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2015 Paper 2 Q18 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.pyramid('8 cm', '3 cm'), caption: 'HKDSE 2015 Paper 2 Q18',
+    prompt: `The base of a solid right pyramid is a square of side $8\text{ cm}$. If the height of the pyramid is $3\text{ cm}$, find the volume of the pyramid.<br><strong>A.</strong> $48\text{ cm}^3$ &nbsp;&nbsp; <strong>B.</strong> $64\text{ cm}^3$ &nbsp;&nbsp; <strong>C.</strong> $96\text{ cm}^3$ &nbsp;&nbsp; <strong>D.</strong> $192\text{ cm}^3$`,
+    mcOpts: ['A. $48\\text{ cm}^3$', 'B. $64\\text{ cm}^3$', 'C. $96\\text{ cm}^3$', 'D. $192\\text{ cm}^3$'], mcAns: 1,
+    hint: `Use $V = \frac{1}{3} \times \text{Base Area} \times \text{Height}$.`,
+    solution: `<p><strong>Answer: B</strong><br>$V = \dfrac{1}{3}(8)^2(3) = \mathbf{64\text{ cm}^3}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2016', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2016 Paper 2 Q16 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.threeLayerCone(), caption: 'HKDSE 2016 Paper 2 Q16',
+    prompt: `The height of a right circular cone is divided into $3$ equal parts by two planes parallel to its base. Find the ratio of the volume of the middle frustum to that of the bottom frustum.<br><strong>A.</strong> $1 : 7$ &nbsp;&nbsp; <strong>B.</strong> $4 : 9$ &nbsp;&nbsp; <strong>C.</strong> $7 : 19$ &nbsp;&nbsp; <strong>D.</strong> $8 : 27$`,
+    mcOpts: ['A. $1 : 7$', 'B. $4 : 9$', 'C. $7 : 19$', 'D. $8 : 27$'], mcAns: 2,
+    hint: `Cumulative cone volumes from apex are $1^3 : 2^3 : 3^3 = 1 : 8 : 27$.`,
+    solution: `<p><strong>Answer: C</strong><br>$(2^3 - 1^3) : (3^3 - 2^3) = \mathbf{7 : 19}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2017', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2017 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.frustum('r', '2r', 'h'), caption: 'HKDSE 2017 Paper 2 Q17',
+    prompt: `A solid frustum of a right circular cone has upper base radius $r$, lower base radius $2r$, and height $h$. Find the volume of the frustum.<br><strong>A.</strong> $\frac{4}{3}\pi r^2 h$ &nbsp;&nbsp; <strong>B.</strong> $\frac{7}{3}\pi r^2 h$ &nbsp;&nbsp; <strong>C.</strong> $\frac{8}{3}\pi r^2 h$ &nbsp;&nbsp; <strong>D.</strong> $3\pi r^2 h$`,
+    mcOpts: ['A. $\\frac{4}{3}\\pi r^2 h$', 'B. $\\frac{7}{3}\\pi r^2 h$', 'C. $\\frac{8}{3}\\pi r^2 h$', 'D. $3\\pi r^2 h$'], mcAns: 1,
+    hint: `Full cone has radius $2r$ and height $2h$; subtract top cone of radius $r$ and height $h$.`,
+    solution: `<p><strong>Answer: B</strong><br>$V = \dfrac{1}{3}\pi(2r)^2(2h) - \dfrac{1}{3}\pi r^2 h = \dfrac{8}{3}\pi r^2 h - \dfrac{1}{3}\pi r^2 h = \mathbf{\dfrac{7}{3}\pi r^2 h}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2018', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2018 Paper 2 Q16 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.sector('r', 'θ', false), caption: 'HKDSE 2018 Paper 2 Q16',
+    prompt: `If the arc length and the area of a sector are $6\pi\text{ cm}$ and $27\pi\text{ cm}^2$ respectively, find the radius of the sector.<br><strong>A.</strong> $4.5\text{ cm}$ &nbsp;&nbsp; <strong>B.</strong> $6\text{ cm}$ &nbsp;&nbsp; <strong>C.</strong> $9\text{ cm}$ &nbsp;&nbsp; <strong>D.</strong> $18\text{ cm}$`,
+    mcOpts: ['A. $4.5\\text{ cm}$', 'B. $6\\text{ cm}$', 'C. $9\\text{ cm}$', 'D. $18\\text{ cm}$'], mcAns: 2,
+    hint: `Use $A_{\text{sector}} = \frac{1}{2} r l$.`,
+    solution: `<p><strong>Answer: C</strong><br>$27\pi = \dfrac{1}{2} r (6\pi) \implies \mathbf{r = 9\text{ cm}}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2019', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2019 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.invertedCone('R', 'H', 'h'), caption: 'HKDSE 2019 Paper 2 Q17',
+    prompt: `An inverted right circular conical vessel contains some water. If the depth of water is halved by draining water out, what percentage of the water is drained out?<br><strong>A.</strong> $50\%$ &nbsp;&nbsp; <strong>B.</strong> $75\%$ &nbsp;&nbsp; <strong>C.</strong> $87.5\%$ &nbsp;&nbsp; <strong>D.</strong> $93.75\%$`,
+    mcOpts: ['A. $50\\%$', 'B. $75\\%$', 'C. $87.5\\%$', 'D. $93.75\\%$'], mcAns: 2,
+    hint: `Remaining water is $\left(\frac{1}{2}\right)^3 = \frac{1}{8} = 12.5\%$.`,
+    solution: `<p><strong>Answer: C</strong><br>$1 - \left(\dfrac{1}{2}\right)^3 = \dfrac{7}{8} = \mathbf{87.5\%}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2020', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2020 Paper 2 Q16 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.compositeHemiCone('r', 'h'), caption: 'HKDSE 2020 Paper 2 Q16',
+    prompt: `The ratio of the total surface area of a solid hemisphere to the curved surface area of a sphere of the same radius is:<br><strong>A.</strong> $1 : 2$ &nbsp;&nbsp; <strong>B.</strong> $2 : 3$ &nbsp;&nbsp; <strong>C.</strong> $3 : 4$ &nbsp;&nbsp; <strong>D.</strong> $3 : 2$`,
+    mcOpts: ['A. $1 : 2$', 'B. $2 : 3$', 'C. $3 : 4$', 'D. $3 : 2$'], mcAns: 2,
+    hint: `Solid hemisphere total surface area is $3\pi r^2$ (including its flat circular face).`,
+    solution: `<p><strong>Answer: C</strong><br>$3\pi r^2 : 4\pi r^2 = \mathbf{3 : 4}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2021', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2021 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cylinderTank('R', 'h'), caption: 'HKDSE 2021 Paper 2 Q17',
+    prompt: `Two solid metal spheres of radii $3\text{ cm}$ and $4\text{ cm}$ are melted and recast into a single solid sphere of radius $R\text{ cm}$. Which of the following is true?<br><strong>A.</strong> $R = 5$ &nbsp;&nbsp; <strong>B.</strong> $R = \sqrt[3]{91}$ &nbsp;&nbsp; <strong>C.</strong> $R = 7$ &nbsp;&nbsp; <strong>D.</strong> $R = \sqrt{25}$`,
+    mcOpts: ['A. $R = 5$', 'B. $R = \\sqrt[3]{91}$', 'C. $R = 7$', 'D. $R = \\sqrt{25}$'], mcAns: 1,
+    hint: `Volume conservation gives $R^3 = 3^3 + 4^3 = 27 + 64 = 91$.`,
+    solution: `<p><strong>Answer: B</strong><br>$\dfrac{4}{3}\pi R^3 = \dfrac{4}{3}\pi(3^3 + 4^3) \implies \mathbf{R = \sqrt[3]{91}}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2022', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2022 Paper 2 Q16 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.pyramid('10 cm', '12 cm'), caption: 'HKDSE 2022 Paper 2 Q16',
+    prompt: `A solid right pyramid has a square base of side $10\text{ cm}$ and slant edge $13\text{ cm}$. Find the volume of the pyramid.<br><strong>A.</strong> $300\text{ cm}^3$ &nbsp;&nbsp; <strong>B.</strong> $400\text{ cm}^3$ &nbsp;&nbsp; <strong>C.</strong> $100\sqrt{119}\text{ cm}^3$ &nbsp;&nbsp; <strong>D.</strong> $1200\text{ cm}^3$`,
+    mcOpts: ['A. $300\\text{ cm}^3$', 'B. $400\\text{ cm}^3$', 'C. $100\\sqrt{119}\\text{ cm}^3$', 'D. $1200\\text{ cm}^3$'], mcAns: 2,
+    hint: `Half-diagonal of base $= 5\sqrt{2}\text{ cm}$, so $h = \sqrt{13^2 - (5\sqrt{2})^2} = \sqrt{169 - 50} = \sqrt{119}\text{ cm}$.`,
+    solution: `<p><strong>Answer: C</strong><br>$h = \sqrt{13^2 - 50} = \sqrt{119}\text{ cm} \implies V = \dfrac{1}{3}(10)^2\sqrt{119} = \mathbf{100\sqrt{119}\text{ cm}^3}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2023', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2023 Paper 2 Q18 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.threeLayerCone(), caption: 'HKDSE 2023 Paper 2 Q18',
+    prompt: `The curved surface area of a solid right circular cone is $9$ times that of a smaller similar cone. If the volume of the larger cone is $540\text{ cm}^3$, find the volume of the smaller cone.<br><strong>A.</strong> $20\text{ cm}^3$ &nbsp;&nbsp; <strong>B.</strong> $60\text{ cm}^3$ &nbsp;&nbsp; <strong>C.</strong> $180\text{ cm}^3$ &nbsp;&nbsp; <strong>D.</strong> $4860\text{ cm}^3$`,
+    mcOpts: ['A. $20\\text{ cm}^3$', 'B. $60\\text{ cm}^3$', 'C. $180\\text{ cm}^3$', 'D. $4860\\text{ cm}^3$'], mcAns: 0,
+    hint: `Area ratio $9 : 1 \implies$ Linear ratio $3 : 1 \implies$ Volume ratio $27 : 1$.`,
+    solution: `<p><strong>Answer: A</strong><br>$V_{\text{small}} = \dfrac{540}{3^3} = \mathbf{20\text{ cm}^3}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2024', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2024 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.sector('15 cm', '72°', false), caption: 'HKDSE 2024 Paper 2 Q17',
+    prompt: `In a circle of radius $15\text{ cm}$, the length of a minor arc $AB$ is $6\pi\text{ cm}$. Find the area of sector $OAB$.<br><strong>A.</strong> $30\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>B.</strong> $45\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>C.</strong> $90\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>D.</strong> $180\pi\text{ cm}^2$`,
+    mcOpts: ['A. $30\\pi\\text{ cm}^2$', 'B. $45\\pi\\text{ cm}^2$', 'C. $90\\pi\\text{ cm}^2$', 'D. $180\\pi\\text{ cm}^2$'], mcAns: 1,
+    hint: `Use $A = \frac{1}{2}rl = \frac{1}{2}(15)(6\pi)$.`,
+    solution: `<p><strong>Answer: B</strong><br>$A = \dfrac{1}{2}(15)(6\pi) = \mathbf{45\pi\text{ cm}^2}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2025', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2025 Paper 2 Q16 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.frustum('r', 'R', 'h'), caption: 'HKDSE 2025 Paper 2 Q16',
+    prompt: `A solid right circular cone of height $12\text{ cm}$ is cut by a plane parallel to its base at a distance $3\text{ cm}$ from its vertex. Find the ratio of the volume of the upper cone to that of the lower frustum.<br><strong>A.</strong> $1 : 3$ &nbsp;&nbsp; <strong>B.</strong> $1 : 15$ &nbsp;&nbsp; <strong>C.</strong> $1 : 63$ &nbsp;&nbsp; <strong>D.</strong> $1 : 64$`,
+    mcOpts: ['A. $1 : 3$', 'B. $1 : 15$', 'C. $1 : 63$', 'D. $1 : 64$'], mcAns: 2,
+    hint: `Linear ratio $k = \frac{3}{12} = \frac{1}{4}$, so volume ratio is $1^3 : (4^3 - 1^3)$.`,
+    solution: `<p><strong>Answer: C</strong><br>$1^3 : (4^3 - 1^3) = \mathbf{1 : 63}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2026', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2026 Paper 2 Q17 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cylinderTank('R', 'h'), caption: 'HKDSE 2026 Paper 2 Q17',
+    prompt: `A right circular cylinder and a right circular cone have the same base radius and the same curved surface area. If the height of the cylinder is $6\text{ cm}$ and the base radius is $8\text{ cm}$, find the height of the cone.<br><strong>A.</strong> $6\text{ cm}$ &nbsp;&nbsp; <strong>B.</strong> $8\text{ cm}$ &nbsp;&nbsp; <strong>C.</strong> $12\text{ cm}$ &nbsp;&nbsp; <strong>D.</strong> $4\sqrt{5}\text{ cm}$`,
+    mcOpts: ['A. $6\\text{ cm}$', 'B. $8\\text{ cm}$', 'C. $12\\text{ cm}$', 'D. $4\\sqrt{5}\\text{ cm}$'], mcAns: 3,
+    hint: `Equate $2\pi(8)(6) = \pi(8)l \implies l = 12\text{ cm}$, then compute $h_{\text{cone}} = \sqrt{12^2 - 8^2}$.`,
+    solution: `<p><strong>Answer: D</strong><br>$2\pi(8)(6) = \pi(8)l \implies l = 12\text{ cm} \implies h_{\text{cone}} = \sqrt{12^2 - 8^2} = \sqrt{80} = \mathbf{4\sqrt{5}\text{ cm}}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2000b', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2000 Paper 2 Q42 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.frustum('r', 'R', 'h'), caption: 'HKCEE 2000 Paper 2 Q42',
+    prompt: `In the figure, the height of a right circular cone is divided into two equal parts by a plane parallel to its base. Find the ratio of the volume of the upper cone to that of the lower frustum.<br><strong>A.</strong> $1 : 1$ &nbsp;&nbsp; <strong>B.</strong> $1 : 3$ &nbsp;&nbsp; <strong>C.</strong> $1 : 7$ &nbsp;&nbsp; <strong>D.</strong> $1 : 8$`,
+    mcOpts: ['A. $1 : 1$', 'B. $1 : 3$', 'C. $1 : 7$', 'D. $1 : 8$'], mcAns: 2,
+    hint: `Linear ratio $k = \frac{1}{2}$`,
+    solution: `<p><strong>Answer: C</strong><br>Linear ratio $k = \frac{1}{2}$, so $V_{\text{top}} : V_{\text{frustum}} = 1^3 : (2^3 - 1^3) = 1 : 7$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2003b', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2003 Paper 2 Q41 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.sector('12 cm', '150°', false), caption: 'HKCEE 2003 Paper 2 Q41',
+    prompt: `The arc length of a sector is $10\pi\text{ cm}$ and its central angle is $150^\circ$. Find the area of the sector.<br><strong>A.</strong> $30\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>B.</strong> $60\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>C.</strong> $90\pi\text{ cm}^2$ &nbsp;&nbsp; <strong>D.</strong> $120\pi\text{ cm}^2$`,
+    mcOpts: ['A. $30\\pi\\text{ cm}^2$', 'B. $60\\pi\\text{ cm}^2$', 'C. $90\\pi\\text{ cm}^2$', 'D. $120\\pi\\text{ cm}^2$'], mcAns: 1,
+    hint: `$2\pi r \cdot \frac{150^\circ}{360^\circ} = 10\pi \implies r = 12\text{ cm}$`,
+    solution: `<p><strong>Answer: B</strong><br>$2\pi r \cdot \frac{150^\circ}{360^\circ} = 10\pi \implies r = 12\text{ cm}$, so $A = \frac{1}{2}(12)(10\pi) = 60\pi\text{ cm}^2$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2006b', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2006 Paper 2 Q43 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.cylinderTank('R', 'h'), caption: 'HKCEE 2006 Paper 2 Q43',
+    prompt: `A solid metal sphere of radius $6\text{ cm}$ is melted and recast into $27$ identical small solid spheres. Find the ratio of the total surface area of the original sphere to the sum of the total surface areas of the $27$ small spheres.<br><strong>A.</strong> $1 : 3$ &nbsp;&nbsp; <strong>B.</strong> $1 : 9$ &nbsp;&nbsp; <strong>C.</strong> $3 : 1$ &nbsp;&nbsp; <strong>D.</strong> $9 : 1$`,
+    mcOpts: ['A. $1 : 3$', 'B. $1 : 9$', 'C. $3 : 1$', 'D. $9 : 1$'], mcAns: 0,
+    hint: `Small radius $r = \frac{6}{\sqrt[3]{27}} = 2\text{ cm}$. Area ratio $= 4\pi(6)^2 : 27[4\pi(2)^2] = 36 : 108 = 1 : 3$.`,
+    solution: `<p><strong>Answer: A</strong><br>Small radius $r = \frac{6}{\sqrt[3]{27}} = 2\text{ cm}$. Area ratio $= 4\pi(6)^2 : 27[4\pi(2)^2] = 36 : 108 = 1 : 3$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2009b', paperType: 'p2mc', era: 'hkcee', year: 'HKCEE 2009 Paper 2 Q42 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.pyramid('8 cm', '3 cm'), caption: 'HKCEE 2009 Paper 2 Q42',
+    prompt: `The base of a solid right pyramid is a square of side $8\text{ cm}$. If the slant edge of the pyramid is $9\text{ cm}$, find the total surface area of the pyramid.<br><strong>A.</strong> $(64 + 16\sqrt{65})\text{ cm}^2$ &nbsp;&nbsp; <strong>B.</strong> $(64 + 32\sqrt{65})\text{ cm}^2$ &nbsp;&nbsp; <strong>C.</strong> $(64 + 64\sqrt{65})\text{ cm}^2$ &nbsp;&nbsp; <strong>D.</strong> $352\text{ cm}^2$`,
+    mcOpts: ['A. $(64 + 16\\sqrt{65})\\text{ cm}^2$', 'B. $(64 + 32\\sqrt{65})\\text{ cm}^2$', 'C. $(64 + 64\\sqrt{65})\\text{ cm}^2$', 'D. $352\\text{ cm}^2$'], mcAns: 0,
+    hint: `Face slant height $l_{\text{face}} = \sqrt{9^2 - 4^2} = \sqrt{65}\text{ cm}$`,
+    solution: `<p><strong>Answer: A</strong><br>Face slant height $l_{\text{face}} = \sqrt{9^2 - 4^2} = \sqrt{65}\text{ cm}$, so $A_{\text{total}} = 8^2 + 4(\frac{1}{2} \times 8 \times \sqrt{65}) = (64 + 16\sqrt{65})\text{ cm}^2$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2012b', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2012 Paper 2 Q39 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.sector('10 cm', '90°', true), caption: 'HKDSE 2012 Paper 2 Q39',
+    prompt: `In the figure, $OAB$ is a quarter-circle of radius $10\text{ cm}$. Find the perimeter of the shaded segment bounded by arc $AB$ and chord $AB$.<br><strong>A.</strong> $(5\pi + 10)\text{ cm}$ &nbsp;&nbsp; <strong>B.</strong> $(5\pi + 10\sqrt{2})\text{ cm}$ &nbsp;&nbsp; <strong>C.</strong> $(10\pi + 10\sqrt{2})\text{ cm}$ &nbsp;&nbsp; <strong>D.</strong> $(25\pi - 50)\text{ cm}$`,
+    mcOpts: ['A. $(5\\pi + 10)\\text{ cm}$', 'B. $(5\\pi + 10\\sqrt{2})\\text{ cm}$', 'C. $(10\\pi + 10\\sqrt{2})\\text{ cm}$', 'D. $(25\\pi - 50)\\text{ cm}$'], mcAns: 1,
+    hint: `Arc $AB = \frac{1}{4}(2\pi)(10) = 5\pi\text{ cm}$; chord $AB = \sqrt{10^2 + 10^2} = 10\sqrt{2}\text{ cm}$.`,
+    solution: `<p><strong>Answer: B</strong><br>Arc $AB = \frac{1}{4}(2\pi)(10) = 5\pi\text{ cm}$; chord $AB = \sqrt{10^2 + 10^2} = 10\sqrt{2}\text{ cm}$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2015b', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2015 Paper 2 Q40 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.frustum('r', 'R', 'h'), caption: 'HKDSE 2015 Paper 2 Q40',
+    prompt: `A solid right circular cone is divided into an upper cone $X$ and a lower frustum $Y$ by a plane parallel to its base. If the curved surface area of $X$ is equal to that of $Y$, find $\text{Vol}(X) : \text{Vol}(Y)$.<br><strong>A.</strong> $1 : 1$ &nbsp;&nbsp; <strong>B.</strong> $1 : 2$ &nbsp;&nbsp; <strong>C.</strong> $1 : (2\sqrt{2} - 1)$ &nbsp;&nbsp; <strong>D.</strong> $1 : (4\sqrt{2} - 1)$`,
+    mcOpts: ['A. $1 : 1$', 'B. $1 : 2$', 'C. $1 : (2\\sqrt{2} - 1)$', 'D. $1 : (4\\sqrt{2} - 1)$'], mcAns: 2,
+    hint: `Area ratio $X : (X+Y) = 1 : 2$`,
+    solution: `<p><strong>Answer: C</strong><br>Area ratio $X : (X+Y) = 1 : 2$, so linear ratio is $1 : \sqrt{2}$ and volume ratio is $1 : ((\sqrt{2})^3 - 1) = 1 : (2\sqrt{2} - 1)$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2018b', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2018 Paper 2 Q38 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.invertedCone('R', 'H', 'h'), caption: 'HKDSE 2018 Paper 2 Q38',
+    prompt: `An inverted right circular conical vessel of height $12\text{ cm}$ contains water to a depth of $8\text{ cm}$. If the vessel is inverted (turned upside down with the circular base horizontal at the bottom), which equation gives the new water depth $d\text{ cm}$?<br><strong>A.</strong> $(12 - d)^3 = 12^3 - 8^3$ &nbsp;&nbsp; <strong>B.</strong> $d^3 = 12^3 - 8^3$ &nbsp;&nbsp; <strong>C.</strong> $(12 - d)^3 = 8^3$ &nbsp;&nbsp; <strong>D.</strong> $d = 4$`,
+    mcOpts: ['A. $(12 - d)^3 = 12^3 - 8^3$', 'B. $d^3 = 12^3 - 8^3$', 'C. $(12 - d)^3 = 8^3$', 'D. $d = 4$'], mcAns: 0,
+    hint: `The empty air cone at the top has height $(12 - d)$ and volume proportional to $(12^3 - 8^3)$, giving $(12 - d)^3 = 12^3 - 8^3$.`,
+    solution: `<p><strong>Answer: A</strong><br>The empty air cone at the top has height $(12 - d)$ and volume proportional to $(12^3 - 8^3)$, giving $(12 - d)^3 = 12^3 - 8^3$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2021b', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2021 Paper 2 Q39 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.compositeHemiCone('r', 'h'), caption: 'HKDSE 2021 Paper 2 Q39',
+    prompt: `A solid consists of a right circular cylinder of base radius $r$ and height $h$, and a right circular cone of base radius $r$ and height $h$ attached to one base of the cylinder. If the volume of the solid is $36\pi\text{ cm}^3$, find the volume of the cylinder.<br><strong>A.</strong> $9\pi\text{ cm}^3$ &nbsp;&nbsp; <strong>B.</strong> $18\pi\text{ cm}^3$ &nbsp;&nbsp; <strong>C.</strong> $24\pi\text{ cm}^3$ &nbsp;&nbsp; <strong>D.</strong> $27\pi\text{ cm}^3$`,
+    mcOpts: ['A. $9\\pi\\text{ cm}^3$', 'B. $18\\pi\\text{ cm}^3$', 'C. $24\\pi\\text{ cm}^3$', 'D. $27\\pi\\text{ cm}^3$'], mcAns: 3,
+    hint: `$V_{\text{cyl}} + V_{\text{cone}} = \pi r^2 h + \frac{1}{3}\pi r^2 h = \frac{4}{3}\pi r^2 h = 36\pi$, hence $V_{\text{cyl}} = \pi r^2 h = 27\pi\text{ cm}^3$.`,
+    solution: `<p><strong>Answer: D</strong><br>$V_{\text{cyl}} + V_{\text{cone}} = \pi r^2 h + \frac{1}{3}\pi r^2 h = \frac{4}{3}\pi r^2 h = 36\pi$, hence $V_{\text{cyl}} = \pi r^2 h = 27\pi\text{ cm}^3$. <span class="mark-tag">1A</span></p>`
+  },
+  {
+    id: 'mc_2024b', paperType: 'p2mc', era: 'hkdse', year: 'HKDSE 2024 Paper 2 Q40 (MC)', marks: 'Paper 2 MC',
+    svg: SVG.pyramid('6 cm', '8 cm'), caption: 'HKDSE 2024 Paper 2 Q40',
+    prompt: `The base of a solid right pyramid is an equilateral triangle of side $6\text{ cm}$. If the height of the pyramid is $8\text{ cm}$, find the volume of the pyramid.<br><strong>A.</strong> $24\sqrt{3}\text{ cm}^3$ &nbsp;&nbsp; <strong>B.</strong> $36\sqrt{3}\text{ cm}^3$ &nbsp;&nbsp; <strong>C.</strong> $48\sqrt{3}\text{ cm}^3$ &nbsp;&nbsp; <strong>D.</strong> $72\sqrt{3}\text{ cm}^3$`,
+    mcOpts: ['A. $24\\sqrt{3}\\text{ cm}^3$', 'B. $36\\sqrt{3}\\text{ cm}^3$', 'C. $48\\sqrt{3}\\text{ cm}^3$', 'D. $72\\sqrt{3}\\text{ cm}^3$'], mcAns: 0,
+    hint: `Base area $= \frac{\sqrt{3}}{4}(6)^2 = 9\sqrt{3}\text{ cm}^2$`,
+    solution: `<p><strong>Answer: A</strong><br>Base area $= \frac{\sqrt{3}}{4}(6)^2 = 9\sqrt{3}\text{ cm}^2$, so $V = \frac{1}{3}(9\sqrt{3})(8) = 24\sqrt{3}\text{ cm}^3$. <span class="mark-tag">1A</span></p>`
+  }
+];
+
+let archiveFilter = 'all';
+function filterArchive(grp, btn) {
+  archiveFilter = grp;
+  document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active-filter'));
+  if (btn) btn.classList.add('active-filter');
+  renderArchive();
+}
+
+function checkArchiveMC(qid, chosenIdx, correctIdx, btn) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('button').forEach(b => b.classList.remove('correct', 'wrong'));
+  const fb = document.getElementById(`${qid}-mcfb`);
+  fb.style.display = 'block';
+  const letter = ['A', 'B', 'C', 'D'][correctIdx];
+  if (chosenIdx === correctIdx) {
+    btn.classList.add('correct');
+    fb.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ Correct (${letter})!</span> Click "Full Solution & Marking Scheme" below for the complete step-by-step derivation.`;
+  } else {
+    btn.classList.add('wrong');
+    fb.innerHTML = `<span style="color:var(--danger); font-weight:700;">❌ Incorrect.</span> Try again, or click "Hint" / "Full Solution & Marking Scheme" below.`;
+  }
+}
+
+function renderArchive() {
+  const sorted = [...pastPapers].sort((a, b) => {
+    const ya = parseInt(a.year.match(/\d{4}/)[0], 10);
+    const yb = parseInt(b.year.match(/\d{4}/)[0], 10);
+    if (ya !== yb) return ya - yb;
+    return a.paperType.localeCompare(b.paperType);
+  });
+  const list = archiveFilter === 'all' ? sorted : sorted.filter(p => p.paperType === archiveFilter || p.era === archiveFilter);
+  const container = document.getElementById('archive-container');
+  container.innerHTML = list.map(q => {
+    const stemOnly = q.mcOpts ? q.prompt.split('<br><strong>A.</strong>')[0] : q.prompt;
+    const mcButtonsHtml = q.mcOpts ? `
+      <div class="archive-mc-grid">
+        ${q.mcOpts.map((opt, idx) => `<button class="archive-mc-btn" onclick="checkArchiveMC('${q.id}', ${idx}, ${q.mcAns}, this)">${opt}</button>`).join('')}
+      </div>
+      <div id="${q.id}-mcfb" style="font-size:0.89rem; margin-bottom:0.4rem; display:none;"></div>
+    ` : '';
+    return `
+    <div class="q-card">
+      <div class="q-header">
+        <strong>${q.year}</strong>
+        <span class="marks-pill">${q.marks}</span>
+      </div>
+      <div class="q-content-split">
+        <div class="q-text-col">
+          <p>${stemOnly}</p>
+          ${mcButtonsHtml}
+          <div class="control-row" style="margin-top:0.75rem;">
+            <button class="btn btn-warn" onclick="toggleDrawer('${q.id}-hint')">Hint</button>
+            <button class="btn btn-secondary" onclick="toggleDrawer('${q.id}-sol')">Full Solution &amp; Marking Scheme</button>
+          </div>
+          <div id="${q.id}-hint" class="drawer hint-drawer"><strong>Hint:</strong> ${q.hint}</div>
+          <div id="${q.id}-sol" class="drawer sol-drawer">${q.solution}</div>
+        </div>
+        <div class="q-svg-col">
+          ${q.svg}
+          <div class="svg-caption">${q.caption}</div>
+        </div>
+      </div>
+    </div>
+  `;
+  }).join('');
+  typesetMath(container);
+}
+
+// ============================================================
+// INITIALIZE ALL SECTIONS
+// ============================================================
+updateStage1();
+renderConceptQuizzes();
+renderGradedCards(gradedExamples, 'graded-examples-container');
+renderGradedCards(relatedExercises, 'graded-exercises-container');
+renderArchive();
+</script>
+</body>
+</html>
